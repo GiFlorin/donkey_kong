@@ -122,3 +122,23 @@ void movimento_escada(int dir, Vector2 * pos_jogador, int esta_na_escada) {
     if (pode_ir)
         pos_jogador->y += dist * -dir;
 }
+
+int jogador_tocou_na_porta(Vector2 pos, char mapa[MAPA_LINHAS][MAPA_COLUNAS]){
+int i, j;
+
+Rectangle jogador = { pos.x, pos.y, TAMANHO_PERSONAGEM, TAMANHO_PERSONAGEM }; //"caixa" do jogador
+
+    for (i = 0; i < MAPA_LINHAS; i++){
+        for (j = 0; j < MAPA_COLUNAS; j++){
+
+            if (mapa[i][j] == PORTA){
+
+                Rectangle porta =  { j * TAMANHO_BLOCO, i * TAMANHO_BLOCO, TAMANHO_BLOCO, TAMANHO_BLOCO }; //"caixa" da porta
+
+                if (CheckCollisionRecs(jogador, porta)) //funcao do raylib, diz se as duas caixas de sobrepoem
+                    return 1; // devolve 1 se o jogador encostar na porta
+            }
+        }
+    }
+return 0; // devolve 0 se nao encostar na porta
+}

@@ -44,15 +44,14 @@ typedef struct {
 } Jogo;
 
 typedef struct {
-    Jogo jogo;
-    int estado_tela;
-    Usuario user;
-} Ambiente;
-
-typedef struct {
     char nome[MAX_NOME];
     float tempo;
     int pontos;
 } Usuario;
+typedef struct {
+    Jogo jogo;
+    int estado_tela;
+    Usuario user;
+} Ambiente;
 
 #endif

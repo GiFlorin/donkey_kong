@@ -36,8 +36,13 @@ void atualizar_jogo(Ambiente * ambiente) {
         tela_perdeu(ambiente);
         return; //jogo para pois ocorreu a colisao
     }
-        
 
+    //se o jogador tocou na porta (devolve 1), ele ganhou
+    if (jogador_tocou_na_porta(jogo->jogador.pos, jogo->mapa)){
+        ambiente->estado_tela = TELA_GANHOU;
+        return; // para tudo se o jogo ganhar, nao move mais ninguem
+    }
+        
     // Input mover personagem
     if (IsKeyDown(KEY_A)) 
         mover_jogador(-1, &jogo->jogador);

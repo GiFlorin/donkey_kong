@@ -16,4 +16,6 @@ int jogador_esta_na_escada(Vector2 pos, char mapa[MAPA_LINHAS][MAPA_COLUNAS]); /
 
 void movimento_escada(int dir, Vector2 * pos_jogador, int esta_na_escada);
 
+int jogador_tocou_na_porta(Vector2 pos, char mapa[MAPA_LINHAS][MAPA_COLUNAS]);
+
 #endif

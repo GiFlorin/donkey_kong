@@ -52,12 +52,12 @@ void atualizar_jogo(Ambiente * ambiente) {
 
     // Input pular
     if (IsKeyDown(KEY_W) || IsKeyDown(KEY_SPACE)) {
-        movimento_escada(1, &(jogo->jogador.pos), jogador_esta_na_escada(jogo->jogador.pos, jogo->mapa));
+        movimento_escada(1, &(jogo->jogador.pos), jogador_esta_na_escada(jogo->jogador.pos, jogo->mapa), jogo->mapa);
         if (!jogador_esta_na_escada(jogo->jogador.pos, jogo->mapa) || (jogador_esta_na_escada(jogo->jogador.pos, jogo->mapa) == 2)) // TODO consertar isso
             jogador_pula(jogo);
         
     }
     else if (IsKeyDown(KEY_S)) 
-        movimento_escada(-1, &(jogo->jogador.pos), jogador_esta_na_escada(jogo->jogador.pos, jogo->mapa));
+        movimento_escada(-1, &(jogo->jogador.pos), jogador_esta_na_escada(jogo->jogador.pos, jogo->mapa), jogo->mapa);
     
 }

@@ -101,7 +101,7 @@ int jogador_esta_na_escada(Vector2 pos, char mapa[MAPA_LINHAS][MAPA_COLUNAS]) {
     return 0;
 }
 
-void movimento_escada(int dir, Vector2 * pos_jogador, int esta_na_escada) {
+void movimento_escada(int dir, Vector2 * pos_jogador, int esta_na_escada, char mapa[MAPA_LINHAS][MAPA_COLUNAS]) {
     float delta = GetFrameTime(); 
     float dist = (VELOCIDADE_JOGADOR * delta);
     int pode_ir = 0;
@@ -119,11 +119,13 @@ void movimento_escada(int dir, Vector2 * pos_jogador, int esta_na_escada) {
             pode_ir = 1;
         }
     }
-    if (pode_ir)
+    if (pode_ir && jogador_alinhar_na_escada(pos_jogador, mapa))// regra permite ir e o meio do jogador esta na escada, entao pode ir
         pos_jogador->y += dist * -dir;
+
 }
 
 int jogador_tocou_na_porta(Vector2 pos, char mapa[MAPA_LINHAS][MAPA_COLUNAS]){
+
 int i, j;
 
 Rectangle jogador = { pos.x, pos.y, TAMANHO_PERSONAGEM, TAMANHO_PERSONAGEM }; //"caixa" do jogador
@@ -141,4 +143,34 @@ Rectangle jogador = { pos.x, pos.y, TAMANHO_PERSONAGEM, TAMANHO_PERSONAGEM }; //
         }
     }
 return 0; // devolve 0 se nao encostar na porta
+}
+
+//Responde: O meio do jogador esta em cima de uma escada?
+//Se sim: encaixa o jogador na escada e devolve 1
+int jogador_alinhar_na_escada (Vector2 *pos, char mapa[MAPA_LINHAS][MAPA_COLUNAS]){
+
+    //meio do jogador em pixel
+    float meio = pos->x + TAMANHO_PERSONAGEM / 2;
+
+    //converte meio (em pixel) em uma coluna do mapa (dividir pelo tamanho do bloco)
+    int coluna = (int)(meio / TAMANHO_BLOCO);
+
+    //as linhas de cima e de baixo que o corpo dele toca
+    int linhas[2];
+    linhas[0] = (int)floor(pos->y / TAMANHO_BLOCO); // linha de cima, floor arredonda para baixo
+    linhas[1] = (int)ceil(pos->y / TAMANHO_BLOCO); // linha de baixo, ceil arredonda para cima
+
+    //estar na escada, linha de cima ou a de baixo
+    int i;
+    for (i = 0; i <= 1; i++){
+        int l = linhas [i]; //se estamos olhando a linha de cima ou de baixo
+
+        if (mapa[l][coluna] == ESCADA || mapa[l][coluna] == DESCIDA_ESCADA || mapa[l][coluna] == SUBIDA_ESCADA){
+
+            pos->x = coluna * TAMANHO_BLOCO; // troca coluna por pixel (canto esquerdo do jogador)
+            return 1;
+        }
+    }
+    
+    return 0;// o meio do jogar nao esta na escada
 }

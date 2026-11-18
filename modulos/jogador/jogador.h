@@ -12,9 +12,11 @@ void jogador_pula(Jogo * jogo);
 
 void jogador_atualizar_pos_y(Jogo * jogo);
 
-int jogador_esta_na_escada(Vector2 pos, char mapa[MAPA_LINHAS][MAPA_COLUNAS]); // checa se o jogador esta na escada
+int jogador_esta_na_escada(Vector2 pos, char mapa[MAPA_LINHAS][MAPA_COLUNAS]); // checa em que parte da escada o jogador esta
 
-void movimento_escada(int dir, Vector2 * pos_jogador, int esta_na_escada);
+int jogador_alinhar_na_escada(Vector2 *pos, char mapa[MAPA_LINHAS][MAPA_COLUNAS]); // confere o meio do jogador e encaixa na escada
+
+void movimento_escada(int dir, Vector2 * pos_jogador, int esta_na_escada, char mapa[MAPA_LINHAS][MAPA_COLUNAS]);
 
 int jogador_tocou_na_porta(Vector2 pos, char mapa[MAPA_LINHAS][MAPA_COLUNAS]);
 

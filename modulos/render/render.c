@@ -3,7 +3,7 @@
 #include "tipos/tipos.h"
 #include "constantes/constantes.h"
 
-void desenhar_mapa(char map[MAPA_LINHAS][MAPA_LINHAS]) { // desenhar o mapa com base na matriz do mapa
+void desenhar_mapa(char map[MAPA_LINHAS][MAPA_COLUNAS]) { // desenhar o mapa com base na matriz do mapa
     int lin = MAPA_LINHAS;
     int col = MAPA_COLUNAS;
     int w = GetScreenWidth();
@@ -27,8 +27,35 @@ void desenhar_mapa(char map[MAPA_LINHAS][MAPA_LINHAS]) { // desenhar o mapa com 
     }
 }
 
-void desenhar_jogador(Vector2 pos, int altura, int largura) {
-    DrawRectangle(pos.x, pos.y, altura, largura, RED);
+/*frame = 0: primeira linha, primeira coluna.
+frame = 1: primeira linha, segunda coluna.
+frame = 2: segunda linha, primeira coluna.
+frame = 3: segunda linha, segunda coluna.
+frame = 4: terceira linha, primeira coluna.*/
+
+void desenhar_jogador(Vector2 pos, Texture2D textura, int frame, Direcao direcao) { //frame é qual desenho queremos, textura é a imagem original da menina 
+   Rectangle origem = { //a regiao que queremos recortar da imagem original
+    (frame % 2) * 32, //x
+    (frame / 2) * 32, //y
+    32, //largura
+    32 // altura
+};
+
+    // Posição e tamanho onde queremos desenhar na tela
+    Rectangle destino = {
+        pos.x-16,
+        pos.y-32,
+        64,
+        64
+    };
+
+    if (direcao == DIREITA) { //muda a direcao da personagem
+    origem.x += 32;
+    origem.width = -32;
+    }
+
+    DrawTexturePro(textura, origem, destino,
+               (Vector2){0, 0}, 0, WHITE);
 }
 
 void desenhar_inimigos(Inimigo inimigos[MAX_INIMIGOS], int n_inimigos) {
@@ -48,11 +75,14 @@ void desenhar_hud(int fase_num, float tempo) {
     DrawText(str_tempo, LARGURA_JANELA - (TAM_FONTE * 3), 10, TAM_FONTE, WHITE); 
 }
 
-void desenhar_jogo(Jogo jogo) {
+void desenhar_jogo(Jogo jogo, Texture2D textura_jogador) {
     ClearBackground(DARKGREEN);
     desenhar_mapa(jogo.mapa);
     desenhar_inimigos(jogo.inimigos, jogo.n_inimigos);
-    desenhar_jogador(jogo.jogador.pos, TAMANHO_PERSONAGEM, TAMANHO_PERSONAGEM);
+    desenhar_jogador(jogo.jogador.pos,     textura_jogador,
+    jogo.jogador.frame_atual, 
+    jogo.jogador.direcao
+);
     desenhar_hud(jogo.fase_num, jogo.tempo);
 }
 
@@ -82,9 +112,9 @@ void desenhar_tela_ganhou(Ambiente * ambiente) {
     
 }
 
-void desenhar_pausa (Ambiente *ambiente){
+void desenhar_pausa (Ambiente *ambiente, Texture2D textura_jogador){
     //o jogo parado, como fundo
-    desenhar_jogo(ambiente->jogo);
+    desenhar_jogo(ambiente->jogo, textura_jogador);
 
     //tamanho da caixa
     int largura_caixa = LARGURA_JANELA * 0.6;

@@ -22,6 +22,10 @@ int main(void)
     InitWindow(LARGURA_JANELA, ALTURA_JANELA, "Donkey Kong");
     SetTargetFPS(FPS_ALVO);
 
+     // carregar imagem do jogador
+    Texture2D textura_jogador = LoadTexture("assets/menina.png");
+    SetTextureFilter(textura_jogador, TEXTURE_FILTER_POINT);
+
     // MAQUINA DE ESTADOS DO JOGO
     while (!WindowShouldClose())
     {
@@ -51,9 +55,9 @@ int main(void)
 
             case TELA_NIVEIS:  printf("TELA LISTA DE NIVEIS\n"); break;
             
-            case TELA_JOGANDO: desenhar_jogo(ambiente.jogo); break;
+            case TELA_JOGANDO: desenhar_jogo(ambiente.jogo, textura_jogador); break;
 
-            case TELA_PAUSA:   desenhar_pausa(&ambiente); break;
+            case TELA_PAUSA:   desenhar_pausa(&ambiente, textura_jogador); break;
 
             case TELA_PERDEU:  desenhar_tela_perdeu(&ambiente); break;
             
@@ -69,6 +73,7 @@ int main(void)
         EndDrawing();
     }
     
+    UnloadTexture(textura_jogador);
     CloseWindow();
     return 0;
 }

@@ -3,6 +3,7 @@
 
 #include "constantes/constantes.h"
 #include <raylib.h>
+#include "jogador/animacoes.h"
 
 // ENUMS
 typedef enum {
@@ -20,10 +21,15 @@ typedef enum {
 typedef enum { ESQUERDA = -1, DIREITA = 1 } Direcao;
 
 // STRUCTS
-typedef struct { // struct jogador
+typedef struct Jogador { // struct jogador
     Vector2 pos;          // posiçao no raylib é ancorada no ponto superior esquerdo
     float   vel_y;        // velocidade vertical do jogador
     int     ativo;        // 1 = vivo, 0 = morto
+
+    AnimacaoJogador animacao; //animacao atual
+    int frame_atual; //guarda o quadro que esta sendo exibido
+    float tempo_animacao;
+    Direcao direcao; //guarda se esta olhando para esquerdao ou direita
 } Jogador;
 
 typedef struct {
@@ -32,7 +38,7 @@ typedef struct {
     int vivo;            // se ele esta vivo ou nao
 } Inimigo;
 
-typedef struct {
+typedef struct Jogo {
     char mapa[MAPA_LINHAS][MAPA_COLUNAS];  // matriz do mapa
     Inimigo inimigos[MAX_INIMIGOS];        // vetor com todos os inimigos do mapa
     int n_inimigos;                        // numero de inimigos no mapa
@@ -53,5 +59,7 @@ typedef struct {
     int estado_tela;
     Usuario user;
 } Ambiente;
+
+
 
 #endif

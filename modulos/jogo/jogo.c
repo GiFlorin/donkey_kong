@@ -6,6 +6,7 @@
 #include "mapa/mapa.h"
 #include "ui/ui.h"
 #include <raylib.h>
+#include "jogador/animacoes.h"
 
 void inicializar_jogo(Ambiente * ambiente) {
     if (ambiente->estado_tela != TELA_JOGANDO) {
@@ -44,11 +45,15 @@ void atualizar_jogo(Ambiente * ambiente) {
     }
         
     // Input mover personagem
-    if (IsKeyDown(KEY_A)) 
+    if (IsKeyDown(KEY_A)) {
+         jogo->jogador.direcao = ESQUERDA;
         mover_jogador(-1, &jogo->jogador);
+    }
 
-    else if (IsKeyDown(KEY_D)) 
+    else if (IsKeyDown(KEY_D)) {
+        jogo->jogador.direcao = DIREITA;
         mover_jogador(1, &jogo->jogador);
+    }
 
     // Input pular
     if (IsKeyDown(KEY_W) || IsKeyDown(KEY_SPACE)) {
@@ -59,5 +64,11 @@ void atualizar_jogo(Ambiente * ambiente) {
     }
     else if (IsKeyDown(KEY_S)) 
         movimento_escada(-1, &(jogo->jogador.pos), jogador_esta_na_escada(jogo->jogador.pos, jogo->mapa), jogo->mapa);
+
+    // Atualiza a animação do jogador
+    atualizar_animacao_jogador(jogo);
+
+    // Avança os quadros da animação
+    avancar_frame_animacao(&jogo->jogador);
     
 }

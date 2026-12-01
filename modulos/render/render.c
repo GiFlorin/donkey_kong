@@ -43,10 +43,10 @@ void desenhar_jogador(Vector2 pos, Texture2D textura, int frame, Direcao direcao
 
     // Posição e tamanho onde queremos desenhar na tela
     Rectangle destino = {
-        pos.x-16,
-        pos.y-32,
-        64,
-        64
+        pos.x,
+        pos.y,
+        32,
+        32
     };
 
     if (direcao == DIREITA) { //muda a direcao da personagem

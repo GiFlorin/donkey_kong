@@ -3,6 +3,7 @@
 #include "tipos/tipos.h"
 #include "constantes/constantes.h"
 
+
 void desenhar_mapa(char map[MAPA_LINHAS][MAPA_COLUNAS]) { // desenhar o mapa com base na matriz do mapa
     int lin = MAPA_LINHAS;
     int col = MAPA_COLUNAS;
@@ -86,10 +87,21 @@ void desenhar_jogo(Jogo jogo, Texture2D textura_jogador) {
     desenhar_hud(jogo.fase_num, jogo.tempo);
 }
 
-void desenhar_menu() {
-    ClearBackground(ORANGE);
-    DrawText("MENU", GetScreenWidth()/3, GetScreenHeight()/2, 60, WHITE); 
-    DrawText("SPACE PARA COMECAR", GetScreenWidth()/4, GetScreenHeight()/4 * 3, TAM_FONTE, WHITE); 
+void desenhar_menu(Texture2D fundoMenu) {
+
+    DrawTexturePro(
+        fundoMenu,
+        (Rectangle){0, 0, fundoMenu.width, fundoMenu.height},
+        (Rectangle){0, 0, LARGURA_JANELA, ALTURA_JANELA}, // onde a imagem sera desenhada
+        (Vector2){0, 0},
+        0.0f,
+        WHITE
+    );
+    DrawText("THE SALVATION \n OF CHRISTMAS", GetScreenWidth()/2 - 180, GetScreenHeight()/5-60, 40 , WHITE);
+    DrawText("MENU", GetScreenWidth()/2 - 90, GetScreenHeight()/5 + 180, 60, WHITE); 
+    DrawText("SPACE PARA COMECAR", GetScreenWidth()/2 - 180, GetScreenHeight()/5 + 350, TAM_FONTE, WHITE); 
+    DrawText("RANKING", GetScreenWidth()/2 - 80, GetScreenHeight()/5 + 410, TAM_FONTE, WHITE); 
+    DrawText("SAIR", GetScreenWidth()/2 - 40, GetScreenHeight()/5 + 470, TAM_FONTE, WHITE); 
 }
 
 void desenhar_tela_perdeu(Ambiente * ambiente) {

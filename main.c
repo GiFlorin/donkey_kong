@@ -24,6 +24,7 @@ int main(void)
 
      // carregar imagem do jogador
     Texture2D textura_jogador = LoadTexture("assets/menina.png");
+    Texture2D fundoMenu = LoadTexture("assets/menu.png");
     SetTextureFilter(textura_jogador, TEXTURE_FILTER_POINT);
 
     // MAQUINA DE ESTADOS DO JOGO
@@ -51,7 +52,7 @@ int main(void)
         // DESENHAR
         BeginDrawing();
         switch (ambiente.estado_tela) {
-            case TELA_MENU:    desenhar_menu(); break;
+            case TELA_MENU:    desenhar_menu(fundoMenu); break;
 
             case TELA_NIVEIS:  printf("TELA LISTA DE NIVEIS\n"); break;
             
@@ -74,6 +75,7 @@ int main(void)
     }
     
     UnloadTexture(textura_jogador);
+    UnloadTexture(fundoMenu);
     CloseWindow();
     return 0;
 }

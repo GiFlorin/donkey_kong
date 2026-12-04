@@ -12,7 +12,7 @@ void desenhar_inimigos(Inimigo inimigos[MAX_INIMIGOS], int n_inimigos);
 
 void desenhar_jogo(Jogo jogo, Texture2D textura_jogador);
 
-void desenhar_menu();
+void desenhar_menu(Texture2D fundoMenu);
 
 void desenhar_tela_perdeu(Ambiente * ambiente);
 

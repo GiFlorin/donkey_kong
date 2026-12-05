@@ -4,6 +4,7 @@
 #include "constantes/constantes.h"
 #include "render/render.h"
 #include "jogo/jogo.h"
+#include "ranking/ranking.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -55,6 +56,7 @@ void tela_nome(Ambiente *ambiente) {
         ambiente->estado_tela = TELA_NOME;
         printf("Perguntando o nome\n");
     }
+
     Rectangle textBox = { LARGURA_JANELA/2.0f - 100, 180, 225, 50 };
     static int mouse_no_texto = 0;
     static int contador_letras = 0;
@@ -62,6 +64,17 @@ void tela_nome(Ambiente *ambiente) {
 
     if (CheckCollisionPointRec(GetMousePosition(), textBox)) mouse_no_texto = 1;
     else mouse_no_texto = 0;
+
+    if (IsKeyDown(KEY_ENTER)) { // inicia o jogo ao apretar enter
+        if (strlen(nome) <= 2) {printf("Nome deve ter no minimo 3 caracteres!!\n");}
+        else { 
+            if (nome_ja_existe(nome)) printf("Esse nome ja existe, tente outro!!\n");
+            else { 
+                inicializar_jogo(ambiente); 
+                printf("NOME: %s\n", nome);
+            }
+        }
+    }
 
     if (mouse_no_texto)
     {
@@ -95,6 +108,5 @@ void tela_nome(Ambiente *ambiente) {
     else SetMouseCursor(MOUSE_CURSOR_DEFAULT);
 
     strcpy(ambiente->user.nome, nome);
-    printf("%s\n", ambiente->user.nome);
 }
 

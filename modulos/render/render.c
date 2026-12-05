@@ -2,6 +2,7 @@
 #include <raylib.h>
 #include "tipos/tipos.h"
 #include "constantes/constantes.h"
+#include <string.h>
 
 
 void desenhar_mapa(char map[MAPA_LINHAS][MAPA_COLUNAS]) { // desenhar o mapa com base na matriz do mapa
@@ -148,4 +149,40 @@ void desenhar_pausa (Ambiente *ambiente, Texture2D textura_jogador){
     DrawText(titulo, x_titulo, y_caixa + altura_caixa / 4,     TAM_FONTE*2, BLACK);
     DrawText(dica,   x_dica,   y_caixa + altura_caixa * 2 / 3, TAM_FONTE,   BLACK);
 
+}
+
+void desenhar_tela_nome(Ambiente *ambiente) {
+    ClearBackground(DARKGREEN);
+    char nome[MAX_NOME] = {0};
+    strcpy(nome, ambiente->user.nome);
+    Rectangle textBox = { LARGURA_JANELA/2.0f - 100, 180, 225, 50 };
+    static int contador_letras = 0;
+    static int mouse_no_texto = 0;
+    static int contador_frames = 0;
+
+    if (CheckCollisionPointRec(GetMousePosition(), textBox)) mouse_no_texto = 1;
+    else mouse_no_texto = 0;
+
+    DrawText("Digite o seu nome!", 240, 140, 20, GRAY);
+
+    DrawRectangleRec(textBox, LIGHTGRAY);
+    if (mouse_no_texto) DrawRectangleLines((int)textBox.x, (int)textBox.y, (int)textBox.width, (int)textBox.height, RED);
+    else DrawRectangleLines((int)textBox.x, (int)textBox.y, (int)textBox.width, (int)textBox.height, DARKGRAY);
+
+    DrawText(nome, (int)textBox.x + 5, (int)textBox.y + 8, 40, MAROON);
+
+    DrawText(TextFormat("Caracteres: %i/%i", contador_letras, MAX_NOME), 315, 250, 20, DARKGRAY);
+
+    if (mouse_no_texto)
+    {
+        if (contador_letras < MAX_NOME)
+        {
+            // Draw blinking underscore char
+            if (((contador_frames/20)%2) == 0) DrawText("_", (int)textBox.x + 8 + MeasureText(nome, 40), (int)textBox.y + 12, 40, MAROON);
+        }
+        else DrawText("Tamanho máximo do nome atingido...", 230, 300, 20, GRAY);
+    }
+
+    if (mouse_no_texto) contador_frames++;
+    else contador_frames = 0;
 }

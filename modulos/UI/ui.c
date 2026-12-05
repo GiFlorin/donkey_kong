@@ -5,6 +5,7 @@
 #include "render/render.h"
 #include "jogo/jogo.h"
 #include <stdio.h>
+#include <string.h>
 
 void menu(Ambiente * ambiente) {
     if (ambiente->estado_tela != TELA_MENU) {
@@ -13,7 +14,12 @@ void menu(Ambiente * ambiente) {
     }
 
     if (IsKeyDown(KEY_SPACE)) {
-        inicializar_jogo(ambiente);
+        if (strlen(ambiente->user.nome) <= 2) { // se o nome ainda não tiver sido preenchido
+            tela_nome(ambiente); // vai para a tela do nome
+        }
+        else {
+            inicializar_jogo(ambiente);
+        }
     }
 }
 
@@ -42,5 +48,53 @@ void pausa(Ambiente *ambiente) {
     if (IsKeyPressed(KEY_P)) {
         ambiente->estado_tela = TELA_JOGANDO;
     }
+}
+
+void tela_nome(Ambiente *ambiente) {
+    if (ambiente->estado_tela != TELA_NOME) {
+        ambiente->estado_tela = TELA_NOME;
+        printf("Perguntando o nome\n");
+    }
+    Rectangle textBox = { LARGURA_JANELA/2.0f - 100, 180, 225, 50 };
+    static int mouse_no_texto = 0;
+    static int contador_letras = 0;
+    static char nome[MAX_NOME] = {0};
+
+    if (CheckCollisionPointRec(GetMousePosition(), textBox)) mouse_no_texto = 1;
+    else mouse_no_texto = 0;
+
+    if (mouse_no_texto)
+    {
+        // Set the window's cursor to the I-Beam
+        SetMouseCursor(MOUSE_CURSOR_IBEAM);
+
+        // Get char pressed (unicode character) on the queue
+        int key = GetCharPressed();
+
+        // Check if more characters have been pressed on the same frame
+        while (key > 0)
+        {
+            // NOTE: Only allow keys in range [32..125]
+            if ((key >= 32) && (key <= 125) && (contador_letras < MAX_NOME))
+            {
+                nome[contador_letras] = (char)key;
+                nome[contador_letras+1] = '\0'; // Add null terminator at the end of the string
+                contador_letras++;
+            }
+
+            key = GetCharPressed();  // Check next character in the queue
+        }
+
+        if (IsKeyPressed(KEY_BACKSPACE))
+        {
+            contador_letras--;
+            if (contador_letras < 0) contador_letras = 0;
+            nome[contador_letras] = '\0';
+        }
+    }
+    else SetMouseCursor(MOUSE_CURSOR_DEFAULT);
+
+    strcpy(ambiente->user.nome, nome);
+    printf("%s\n", ambiente->user.nome);
 }
 

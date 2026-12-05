@@ -77,6 +77,7 @@ int adicionar_usuario(Usuario novo) {
     // escrever dados atualizados 
     fwrite(&tam, sizeof(int), 1, arq);
     fwrite(usuarios, sizeof(Usuario), tam, arq);
+    fclose(arq);
 
     // ordenar o arquivo
     ordenar_ranking();

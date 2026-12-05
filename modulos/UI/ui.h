@@ -11,4 +11,6 @@ void tela_ganhou(Ambiente * ambiente);
 
 void pausa(Ambiente *ambiente);
 
+void tela_nome(Ambiente *ambiente);
+
 #endif 

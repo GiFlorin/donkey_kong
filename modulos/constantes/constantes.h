@@ -17,6 +17,7 @@
 #define MAX_CAMINHO      50
 #define MAX_NOME         30
 #define MAX_PLACAR       10
+#define MAX_USERS        50
 #define TAM_NOME         20
 #define TAM_FONTE        30
 

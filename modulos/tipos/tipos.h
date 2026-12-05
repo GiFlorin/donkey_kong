@@ -54,6 +54,7 @@ typedef struct {
     float tempo;
     int pontos;
 } Usuario;
+
 typedef struct {
     Jogo jogo;
     int estado_tela;

@@ -1,33 +1,44 @@
 #include "tipos/tipos.h"
 #include "constantes/constantes.h"
+#include <stdio.h>
 
 /*Modulo para lidar com o ranking: 
 - abrir arquivo do ranking
 - organizar ordem do arquivo
 - escrever novas informacoes no arquivo
 - receber nome do jogador*/
-#include <stdio.h>
 
-void ordenar_ranking() {
+
+int descarregar_arquivo(int *tam, Usuario output[MAX_USERS]) { // 1 = sucesso; 0 = erro
     FILE *arq;
-    Usuario usuarios[MAX_USERS];
-    int tam = 0;
+
     arq = fopen("ranking.bin", "r+b");
     if (arq == 0) {
         printf("ERRO: Arquivo nao encontrado.\n");
-        return;
+        return 0;
     }
 
-    size_t lidos = fread(&tam, sizeof(int), 1, arq); // le quantos usuarios estao cadastrados
+    size_t lidos = fread(tam, sizeof(int), 1, arq); // le quantos usuarios estao cadastrados
 
-    if (lidos != 1 || tam < 0 || tam > MAX_USERS) { // checa se o arquivo tem o tamanho certo
+    if (lidos != 1 || *tam < 0 || *tam > MAX_USERS) { // checa se o arquivo tem o tamanho certo
         printf("ERRO: Arquivo invalido.\n");
         fclose(arq);
-        return;
+        return 0;
     }
 
     // ler o arquivo e gaurdar em um vetor    
-    fread(usuarios, sizeof(Usuario), tam, arq); // le os dados dos usuarios e guarda em usuarios
+    fread(output, sizeof(Usuario), *tam, arq); // le os dados dos usuarios e guarda em usuarios
+    fclose(arq);
+    return 1;
+}
+
+void ordenar_ranking() {
+    FILE *arq;
+    int tam = 0;
+    arq = fopen("ranking.bin", "r+b");
+
+    Usuario usuarios[MAX_USERS] = {0};
+    descarregar_arquivo(&tam, usuarios);
 
     // utilizar insertion sort para ordenar
     for (int i = 1; i < tam; i++) {
@@ -49,4 +60,24 @@ void ordenar_ranking() {
     fwrite(usuarios, sizeof(Usuario), tam, arq);
 
     fclose(arq);
+}
+
+int adicionar_usuario(Usuario novo) {
+    FILE *arq;
+    arq = fopen("ranking.bin", "r+b");
+
+    Usuario usuarios[MAX_USERS] = {0};
+    int tam = 0;
+    descarregar_arquivo(&tam, usuarios);
+
+    // adicionar o usuario
+    usuarios[tam + 1] = novo;
+    tam++;
+
+    // escrever dados atualizados 
+    fwrite(&tam, sizeof(int), 1, arq);
+    fwrite(usuarios, sizeof(Usuario), tam, arq);
+
+    // ordenar o arquivo
+    ordenar_ranking();
 }

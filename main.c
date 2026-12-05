@@ -25,7 +25,10 @@ int main(void)
      // carregar imagem do jogador
     Texture2D textura_jogador = LoadTexture("assets/menina.png");
     Texture2D fundoMenu = LoadTexture("assets/menu.png");
-    SetTextureFilter(textura_jogador, TEXTURE_FILTER_POINT);
+    Texture2D fundoVencerPerder = LoadTexture("assets/vencerperder.png");
+    Texture2D fundoJogo = LoadTexture("assets/fundodojogo.png");
+    Texture2D textura_chao = LoadTexture("assets/chao.png");
+    Texture2D textura_inimigo = LoadTexture("assets/inimigo.png");
 
     // MAQUINA DE ESTADOS DO JOGO
     while (!WindowShouldClose())
@@ -56,13 +59,13 @@ int main(void)
 
             case TELA_NIVEIS:  printf("TELA LISTA DE NIVEIS\n"); break;
             
-            case TELA_JOGANDO: desenhar_jogo(ambiente.jogo, textura_jogador); break;
+            case TELA_JOGANDO: desenhar_jogo(ambiente.jogo, textura_jogador, fundoJogo, textura_chao, textura_inimigo); break;
 
-            case TELA_PAUSA:   desenhar_pausa(&ambiente, textura_jogador); break;
+            case TELA_PAUSA:   desenhar_pausa(&ambiente, textura_jogador, fundoJogo, textura_chao, textura_inimigo); break;
 
-            case TELA_PERDEU:  desenhar_tela_perdeu(&ambiente); break;
+            case TELA_PERDEU:  desenhar_tela_perdeu(&ambiente, fundoVencerPerder); break;
             
-            case TELA_GANHOU:  desenhar_tela_ganhou(&ambiente); break;
+            case TELA_GANHOU:  desenhar_tela_ganhou(&ambiente, fundoVencerPerder); break;
 
             case TELA_NOME:    printf("TELA ESCREVA O SEU NOME\n"); break;
 
@@ -76,6 +79,10 @@ int main(void)
     
     UnloadTexture(textura_jogador);
     UnloadTexture(fundoMenu);
+    UnloadTexture(fundoVencerPerder);
+    UnloadTexture(fundoJogo);
+    UnloadTexture(textura_chao);
+    UnloadTexture(textura_inimigo);
     CloseWindow();
     return 0;
 }

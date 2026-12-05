@@ -4,7 +4,7 @@
 #include "constantes/constantes.h"
 
 
-void desenhar_mapa(char map[MAPA_LINHAS][MAPA_COLUNAS]) { // desenhar o mapa com base na matriz do mapa
+void desenhar_mapa(char map[MAPA_LINHAS][MAPA_COLUNAS], Texture2D textura_chao) { // desenhar o mapa com base na matriz do mapa
     int lin = MAPA_LINHAS;
     int col = MAPA_COLUNAS;
     int w = GetScreenWidth();
@@ -19,7 +19,7 @@ void desenhar_mapa(char map[MAPA_LINHAS][MAPA_COLUNAS]) { // desenhar o mapa com
             int y1 = (l + 1) * h / lin;
 
             if (map[l][c] == PLATAFORMAS) // chao
-                DrawRectangle(x0, y0, (x1 - x0), (y1 - y0), PINK);
+                DrawTextureEx(textura_chao, (Vector2){x0, y0}, 0.0f, 1.0f, WHITE);
             else if (map[l][c] == ESCADA || map[l][c] == SUBIDA_ESCADA) // escada
                 DrawRectangle(x0, y0, (x1 - x0), (y1 - y0), SKYBLUE);
             else if(map[l][c] == PORTA) // porta
@@ -59,10 +59,18 @@ void desenhar_jogador(Vector2 pos, Texture2D textura, int frame, Direcao direcao
                (Vector2){0, 0}, 0, WHITE);
 }
 
-void desenhar_inimigos(Inimigo inimigos[MAX_INIMIGOS], int n_inimigos) {
+void desenhar_inimigos(Inimigo inimigos[MAX_INIMIGOS], int n_inimigos, Texture2D textura_inimigo) {
     for (int i = 0; i < n_inimigos; i++) {
-        if (inimigos[i].vivo == 1)
-            DrawRectangle(inimigos[i].pos.x, inimigos[i].pos.y, TAMANHO_INIMIGO, TAMANHO_INIMIGO, YELLOW);
+        if (inimigos[i].vivo == 1) {
+
+            float largura = textura_inimigo.width;
+
+            if (inimigos[i].dir == DIREITA)
+                largura = -largura; //largura é criada de novo a cada volta do for, um inimigo não afeta o outro.
+
+            Rectangle origem = {0, 0, largura, textura_inimigo.height};
+            DrawTextureRec(textura_inimigo, origem, inimigos[i].pos, WHITE);
+        }
     }
 }
 
@@ -76,10 +84,21 @@ void desenhar_hud(int fase_num, float tempo) {
     DrawText(str_tempo, LARGURA_JANELA - (TAM_FONTE * 3), 10, TAM_FONTE, WHITE); 
 }
 
-void desenhar_jogo(Jogo jogo, Texture2D textura_jogador) {
-    ClearBackground(DARKGREEN);
-    desenhar_mapa(jogo.mapa);
-    desenhar_inimigos(jogo.inimigos, jogo.n_inimigos);
+void desenhar_jogo(Jogo jogo, Texture2D textura_jogador, Texture2D fundoJogo, Texture2D textura_chao, Texture2D textura_inimigo) {
+
+    DrawTexturePro(
+    fundoJogo,
+    (Rectangle){0, 0, fundoJogo.width, fundoJogo.height},
+    (Rectangle){0, 0, GetScreenWidth(), GetScreenHeight()},
+    (Vector2){0, 0},
+    0.0f,
+    WHITE
+    );
+
+    DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(BLACK, 0.7f));
+
+    desenhar_mapa(jogo.mapa, textura_chao);
+    desenhar_inimigos(jogo.inimigos, jogo.n_inimigos, textura_inimigo);
     desenhar_jogador(jogo.jogador.pos,     textura_jogador,
     jogo.jogador.frame_atual, 
     jogo.jogador.direcao
@@ -104,29 +123,33 @@ void desenhar_menu(Texture2D fundoMenu) {
     DrawText("SAIR", GetScreenWidth()/2 - 40, GetScreenHeight()/5 + 470, TAM_FONTE, WHITE); 
 }
 
-void desenhar_tela_perdeu(Ambiente * ambiente) {
+void desenhar_tela_perdeu(Ambiente * ambiente, Texture2D fundo) {
     char texto[50] = {0};
     sprintf(texto, "Tempo de jogo: %.1f", ambiente->jogo.tempo);
-    ClearBackground(RED);
-    DrawText("VOCE PERDEU", GetScreenWidth()/4, GetScreenHeight()/2, 60, WHITE); 
-    DrawText(texto, GetScreenWidth()/4, GetScreenHeight()/8, TAM_FONTE, WHITE); 
-    DrawText("SPACE para voltar ao menu", GetScreenWidth()/4, GetScreenHeight()/4 * 3, TAM_FONTE, WHITE); 
+
+   DrawTextureEx(fundo, (Vector2){0, 0}, 0.0f, (float)GetScreenWidth() / fundo.width, WHITE);
+
+    DrawText("VOCE PERDEU", GetScreenWidth()/4-40, GetScreenHeight()/5, 80, WHITE); 
+    DrawText(texto, GetScreenWidth()/4*2.3, GetScreenHeight()/4*2.85, TAM_FONTE, WHITE); 
+    DrawText("SPACE \npara voltar ao menu", GetScreenWidth()/4*2.3, GetScreenHeight()/4 * 2.1, TAM_FONTE, WHITE); 
     
 }
 
-void desenhar_tela_ganhou(Ambiente * ambiente) {
+void desenhar_tela_ganhou(Ambiente * ambiente, Texture2D fundo) {
     char texto[50] = {0};
     sprintf(texto, "Tempo de jogo: %.1f", ambiente->jogo.tempo);
-    ClearBackground(GREEN);
-    DrawText("VOCE GANHOU", GetScreenWidth()/4, GetScreenHeight()/2, 60, WHITE); 
-    DrawText(texto, GetScreenWidth()/4, GetScreenHeight()/8, TAM_FONTE, WHITE); 
-    DrawText("SPACE para voltar ao menu", GetScreenWidth()/4, GetScreenHeight()/4 * 3, TAM_FONTE, WHITE); 
+
+    DrawTextureEx(fundo, (Vector2){0, 0}, 0.0f, (float)GetScreenWidth() / fundo.width, WHITE);
+
+    DrawText("VOCE GANHOU", GetScreenWidth()/4-40, GetScreenHeight()/5, 80, WHITE); 
+    DrawText(texto, GetScreenWidth()/4*2.3, GetScreenHeight()/4*2.85, TAM_FONTE, WHITE); 
+    DrawText("SPACE \npara voltar ao menu", GetScreenWidth()/4*2.3, GetScreenHeight()/4 * 2.1, TAM_FONTE, WHITE); 
     
 }
 
-void desenhar_pausa (Ambiente *ambiente, Texture2D textura_jogador){
+void desenhar_pausa (Ambiente *ambiente, Texture2D textura_jogador, Texture2D fundoJogo, Texture2D textura_chao, Texture2D textura_inimigo){
     //o jogo parado, como fundo
-    desenhar_jogo(ambiente->jogo, textura_jogador);
+    desenhar_jogo(ambiente->jogo, textura_jogador, fundoJogo, textura_chao, textura_inimigo);
 
     //tamanho da caixa
     int largura_caixa = LARGURA_JANELA * 0.6;
@@ -136,7 +159,7 @@ void desenhar_pausa (Ambiente *ambiente, Texture2D textura_jogador){
     int y_caixa = (ALTURA_JANELA - altura_caixa) / 2;
 
     //fundo escuro na caixa
-    DrawRectangle(x_caixa, y_caixa, largura_caixa, altura_caixa, Fade(PINK, 0.9f));
+    DrawRectangle(x_caixa, y_caixa, largura_caixa, altura_caixa, Fade(RED, 0.9f));
 
     char titulo[] = "PAUSADO";
     char dica[]   = "Aperte P para continuar";

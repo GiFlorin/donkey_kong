@@ -116,7 +116,10 @@ void desenhar_jogo(Jogo jogo, Texture2D textura_jogador, Texture2D fundoJogo, Te
     desenhar_hud(jogo.fase_num, jogo.tempo);
 }
 
-void desenhar_menu(Texture2D fundoMenu) {
+void desenhar_menu(Ambiente *ambiente, Texture2D fundoMenu) {
+    
+    char opcoes[4][20] = {"COMECAR", "RANKING", "NIVEIS", "SAIR"};
+    int opc_atual = ambiente->opc_selecionada % 4;
 
     DrawTexturePro(
         fundoMenu,
@@ -139,12 +142,14 @@ void desenhar_menu(Texture2D fundoMenu) {
 
     DrawText("SALVE O NATAL!", GetScreenWidth()/2-125, GetScreenHeight()/3+210, TAM_FONTE-5, BLACK);
     DrawText("SALVE O NATAL!", GetScreenWidth()/2-122, GetScreenHeight()/3+213, TAM_FONTE-5, RED);
+    // DrawText("MENU", GetScreenWidth()/2 - 100, GetScreenHeight()/3+20, 60, BLACK); 
 
-
-    DrawText("MENU", GetScreenWidth()/2 - 100, GetScreenHeight()/3+20, 60, BLACK); 
-    DrawText("SPACE PARA COMECAR", GetScreenWidth()/2 - 180, GetScreenHeight()/5 + 400, TAM_FONTE, BLACK); 
-    DrawText("RANKING", GetScreenWidth()/2 - 80, GetScreenHeight()/5 + 460, TAM_FONTE, BLACK); 
-    DrawText("SAIR", GetScreenWidth()/2 - 40, GetScreenHeight()/5 + 520, TAM_FONTE, BLACK); 
+    // OPCOES DO MENU
+    for (int i = 0; i < 4; i++) {
+        Color cor = BLACK;
+        if (opc_atual == i) cor = RAYWHITE;
+        DrawText(opcoes[i], GetScreenWidth()/2 - 100, GetScreenHeight()/5 + 400 + 50 * i, TAM_FONTE, cor); 
+    }
 }
 
 void desenhar_tela_perdeu(Ambiente * ambiente, Texture2D fundo) {

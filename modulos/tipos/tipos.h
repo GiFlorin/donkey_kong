@@ -59,6 +59,7 @@ typedef struct {
     Jogo jogo;
     int estado_tela;
     Usuario user;
+    int opc_selecionada;     // opcao selecionada atual nos menus do jogo
 } Ambiente;
 
 

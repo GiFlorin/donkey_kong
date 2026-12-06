@@ -9,16 +9,34 @@
 #include <string.h>
 
 void menu(Ambiente * ambiente) {
+    typedef enum {
+        COMECAR,
+        RANKING,
+        NIVEIS,
+        SAIR
+    } OPCAO_MENU;
+    char tecla = (char)GetCharPressed();
     if (ambiente->estado_tela != TELA_MENU) {
         ambiente->estado_tela = TELA_MENU;
+        ambiente->opc_selecionada = 0;
         printf("Entrando no menu\n");
     }
-
-    if (IsKeyDown(KEY_SPACE)) {
-            inicializar_jogo(ambiente);
-    }
-    if (IsKeyDown(KEY_R)) {
-            tela_ranking(ambiente);
+    else {
+        if (tecla == 'w') {
+            ambiente->opc_selecionada += 3;
+        } else {
+            if (tecla == 's')
+                ambiente->opc_selecionada++;
+        }
+        if (IsKeyPressed(KEY_ENTER)) {
+            switch(ambiente->opc_selecionada % 4) {
+                case COMECAR: inicializar_jogo(ambiente); break;
+                case RANKING: tela_ranking(ambiente); break;
+                case NIVEIS: break;
+                case SAIR: break;
+                default: printf("ERRO: opcao menu invalida");
+            }
+        }
     }
 }
 
@@ -27,7 +45,7 @@ void tela_perdeu(Ambiente * ambiente) {
         ambiente->estado_tela = TELA_PERDEU;
     }
 
-    if (IsKeyDown(KEY_SPACE)) { // vai para o menu ao apertar espaço
+    if (IsKeyPressed(KEY_SPACE)) { // vai para o menu ao apertar espaço
         menu(ambiente);
     }
 }
@@ -38,7 +56,7 @@ void tela_ganhou(Ambiente * ambiente) {
         printf("VOCE GANHOU\n");
     }
 
-    if (IsKeyDown(KEY_SPACE)) { // vai para o menu ao apertar espaço
+    if (IsKeyPressed(KEY_SPACE)) { // vai para o menu ao apertar espaço
         if ((strlen(ambiente->user.nome) <= 2) && pontuacao_minima(ambiente->user.pontos)) { 
         // se o nome ainda não tiver sido preenchido e a pontuacao entrar no ranking
             tela_nome(ambiente); // vai para a tela do nome
@@ -68,7 +86,7 @@ void tela_nome(Ambiente *ambiente) {
     if (CheckCollisionPointRec(GetMousePosition(), textBox)) mouse_no_texto = 1;
     else mouse_no_texto = 0;
 
-    if (IsKeyDown(KEY_ENTER)) { // inicia o jogo ao apretar enter
+    if (IsKeyPressed(KEY_ENTER)) { // inicia o jogo ao apretar enter
         if (strlen(nome) <= 2) {printf("Nome deve ter no minimo 3 caracteres!!\n");}
         else { 
             if (nome_ja_existe(nome)) printf("Esse nome ja existe, tente outro!!\n");
@@ -118,8 +136,9 @@ void tela_ranking(Ambiente *ambiente) {
     if (ambiente->estado_tela != TELA_RANKING) {
         ambiente->estado_tela = TELA_RANKING;
     }
-
-    if (IsKeyDown(KEY_ENTER)) { // vai para o menu ao apertar enter
+    else {
+        if (IsKeyPressed(KEY_ENTER)) { // vai para o menu ao apertar enter
         menu(ambiente);
+        }
     }
 }

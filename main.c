@@ -70,7 +70,7 @@ int main(void)
         // DESENHAR
         BeginDrawing();
         switch (ambiente.estado_tela) {
-            case TELA_MENU:    desenhar_menu(fundoMenu); break;
+            case TELA_MENU:    desenhar_menu(&ambiente, fundoMenu); break;
 
             case TELA_NIVEIS:  printf("TELA LISTA DE NIVEIS\n"); break;
             

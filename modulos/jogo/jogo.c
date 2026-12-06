@@ -13,6 +13,7 @@ void inicializar_jogo(Ambiente * ambiente) {
         ambiente->estado_tela = TELA_JOGANDO;
         printf("Entrando no jogo\n");
         // Carregar nivel
+        ambiente->jogo.tempo = 0;
         carregar_nivel(&ambiente->jogo);
     }
 }

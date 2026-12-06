@@ -17,6 +17,9 @@ void menu(Ambiente * ambiente) {
     if (IsKeyDown(KEY_SPACE)) {
             inicializar_jogo(ambiente);
     }
+    if (IsKeyDown(KEY_R)) {
+            tela_ranking(ambiente);
+    }
 }
 
 void tela_perdeu(Ambiente * ambiente) {
@@ -40,10 +43,7 @@ void tela_ganhou(Ambiente * ambiente) {
         // se o nome ainda não tiver sido preenchido e a pontuacao entrar no ranking
             tela_nome(ambiente); // vai para a tela do nome
         } else { 
-            if (pontuacao_minima(ambiente->user.pontos)) {
-                adicionar_usuario(ambiente->user);
-            }
-            else menu(ambiente);
+            menu(ambiente);
         } 
     }
 }

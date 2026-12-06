@@ -2,6 +2,7 @@
 #include <raylib.h>
 #include "tipos/tipos.h"
 #include "constantes/constantes.h"
+#include "ranking/ranking.h"
 #include <string.h>
 
 
@@ -233,7 +234,34 @@ void desenhar_tela_nome(Ambiente *ambiente) {
 }
 
 void desenhar_ranking(Ambiente *ambiente) {
+    int tam = 0;
+    Usuario usuarios[MAX_PLACAR] = {0};
+    descarregar_arquivo(&tam, usuarios);
     ClearBackground(ORANGE);
-    DrawText("RANKING", LARGURA_JANELA/3, 200, 40, RAYWHITE);
 
+    DrawText("RANKING", LARGURA_JANELA/4, 50, 40, RAYWHITE); // titulo
+
+    Rectangle caixa = { LARGURA_JANELA/7, 150, LARGURA_JANELA/4 * 3, ALTURA_JANELA/3 *2};
+    DrawRectangleRec(caixa, LIGHTGRAY);
+    DrawRectangleLines((int)caixa.x, (int)caixa.y, (int)caixa.width, (int)caixa.height, RED);
+
+    for(int i = 0; i < tam; i++) {
+        int y = (caixa.y + 20) + 60 * i;
+
+        char pos[5] = {0};
+        char pontos[10] = {0};
+        Color cor = MAROON;
+
+        if (strcmp(ambiente->user.nome, usuarios[i].nome) == 0) {
+            cor = BLUE;
+        }
+
+        snprintf(pos, sizeof(pos), "%d", i+1);
+        snprintf(pontos, sizeof(pontos), "%d", usuarios[i].pontos);
+        // printf("String: %s\n", texto);
+
+        DrawText(pos, caixa.x + 20, y, 40, cor); // posicao
+        DrawText(usuarios[i].nome, caixa.x + (caixa.width/2) - 70, y, 40, cor); // nome
+        DrawText(pontos, caixa.x + caixa.width - 60, y, 40, cor); // pontuacao
+    }
 }

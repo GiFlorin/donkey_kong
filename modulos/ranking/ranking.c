@@ -9,26 +9,6 @@
 - escrever novas informacoes no arquivo
 - receber nome do jogador*/
 
-void inicializar_ranking() {
-    FILE *arq;
-    int tam = 0;
-
-    arq = fopen("ranking.bin", "a+b");
-    if (arq == 0) {
-        printf("ERRO: Arquivo nao encontrado.\n");
-        return;
-    }
-
-    size_t lidos = fread(&tam, sizeof(int), 1, arq); // le quantos usuarios estao cadastrados
-
-    if (lidos != 1 || tam <= 0 || tam > MAX_USERS) { // checa se o arquivo tem o tamanho certo
-        printf("IMPORTANTE: ranking vazio.\n");
-        fwrite(0, sizeof(int), 1, arq);
-        fclose(arq);
-        return;
-    }
-}
-
 int descarregar_arquivo(int *tam, Usuario output[MAX_USERS]) { // 1 = sucesso; 0 = erro
     FILE *arq;
 
@@ -67,7 +47,7 @@ void ordenar_ranking() {
 
         /* Mover elementos de usuarios[0..i-1], que são
            maiores que a, para uma posição à frente da posição atual */
-        while (j >= 0 && usuarios[j].pontos < a.pontos) {
+        while (j >= 0 && usuarios[j].pontos > a.pontos) {
             usuarios[j + 1] = usuarios[j];
             j = j - 1;
         }
@@ -131,4 +111,25 @@ int pontuacao_minima(int pontuacao) { // checa se uma dada pontuação entra no 
     }
     printf("Sua pontuacao nao entrou no ranking...\n");
     return 0;
+}
+
+void inicializar_ranking() {
+    FILE *arq;
+    int tam = 0;
+
+    arq = fopen("ranking.bin", "a+b");
+    if (arq == 0) {
+        printf("ERRO: Arquivo nao encontrado.\n");
+        return;
+    }
+
+    size_t lidos = fread(&tam, sizeof(int), 1, arq); // le quantos usuarios estao cadastrados
+
+    if (lidos != 1 || tam <= 0 || tam > MAX_USERS) { // checa se o arquivo tem o tamanho certo
+        printf("IMPORTANTE: ranking vazio.\n");
+        fwrite(0, sizeof(int), 1, arq);
+        fclose(arq);
+        return;
+    }
+    ordenar_ranking();
 }

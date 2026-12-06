@@ -33,7 +33,7 @@ void menu(Ambiente * ambiente) {
                 case COMECAR: inicializar_jogo(ambiente); break;
                 case RANKING: tela_ranking(ambiente); break;
                 case NIVEIS: break;
-                case SAIR: break;
+                case SAIR: ambiente->estado_tela = TELA_SAIR;
                 default: printf("ERRO: opcao menu invalida");
             }
         }

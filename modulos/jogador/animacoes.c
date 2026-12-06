@@ -30,18 +30,22 @@ void atualizar_animacao_jogador(Jogo *jogo) {
     }
 
     // Se estiver na escada
-    else if (escada == 1 || escada == 2 || escada == 3) {
-        jogador->animacao = ANIM_SUBINDO_ESCADA;
-    }
+    else { 
+        if (escada) {
+            jogador->animacao = ANIM_SUBINDO_ESCADA;
+        }
 
-    // Se estiver andando horizontalmente
-    else if (IsKeyDown(KEY_A) || IsKeyDown(KEY_D)) {
-        jogador->animacao = ANIM_ANDANDO;
-    }
+        // Se estiver andando horizontalmente
+        else { 
+            if (IsKeyDown(KEY_A) || IsKeyDown(KEY_D)) {
+                jogador->animacao = ANIM_ANDANDO;
+            }
 
-    // Caso contrário, está parado
-    else {
-        jogador->animacao = ANIM_PARADA;
+            // Caso contrário, está parado
+            else {
+                jogador->animacao = ANIM_PARADA;
+            }
+        }
     }
 }
 

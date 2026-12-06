@@ -3,7 +3,6 @@
 
 #include "constantes/constantes.h"
 #include <raylib.h>
-#include "jogador/animacoes.h"
 
 // ENUMS
 typedef enum {
@@ -17,6 +16,23 @@ typedef enum {
     TELA_NOME, 
     TELA_SAIR
 } EstadoTela;
+
+//qual animacao o jogador esta fazendo
+typedef enum {
+    ANIM_PARADA,
+    ANIM_ANDANDO,
+    ANIM_PULANDO,
+    ANIM_SUBINDO_ESCADA,
+    QTD_ANIMACOES
+} AnimacaoJogador;
+
+//caracteristicas da animacao
+typedef struct {
+    int primeiro_frame; //indide do primeiro quadro utilizado
+    int quantidade_frames; //quantidade de quadros da animacao
+    float intervalo; //tempo de trocas de quadro em segundos
+} DefinicaoAnimacao;
+
 
 typedef enum { ESQUERDA = -1, DIREITA = 1 } Direcao;
 

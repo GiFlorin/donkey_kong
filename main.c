@@ -57,7 +57,7 @@ int main(void)
             
             case TELA_GANHOU:  tela_ganhou(&ambiente); break;
 
-            case TELA_NOME:    printf("TELA ESCREVA O SEU NOME\n"); break;
+            case TELA_NOME:    tela_nome(&ambiente); break;
 
             case TELA_SAIR:    printf("TELA SAINDO...\n"); break;
 
@@ -78,7 +78,7 @@ int main(void)
             
             case TELA_GANHOU:  desenhar_tela_ganhou(&ambiente, fundoVencerPerder); break;
 
-            case TELA_NOME:    printf("TELA ESCREVA O SEU NOME\n"); break;
+            case TELA_NOME:    desenhar_tela_nome(&ambiente); break;
 
             case TELA_SAIR:    printf("TELA SAINDO...\n"); break;
 

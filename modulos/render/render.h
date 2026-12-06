@@ -20,4 +20,6 @@ void desenhar_tela_ganhou(Ambiente * ambiente, Texture2D fundo);
 
 void desenhar_pausa (Ambiente *ambiente, Texture2D textura_jogador, Texture2D fundoJogo, Texture2D textura_chao, Texture2D textura_inimigo, Texture2D textura_escada, Texture2D textura_porta);
 
+void desenhar_tela_nome(Ambiente * ambiente);
+
 #endif

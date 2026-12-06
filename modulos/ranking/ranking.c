@@ -1,6 +1,7 @@
 #include "tipos/tipos.h"
 #include "constantes/constantes.h"
 #include <stdio.h>
+#include <string.h>
 
 /*Modulo para lidar com o ranking: 
 - abrir arquivo do ranking
@@ -77,7 +78,19 @@ int adicionar_usuario(Usuario novo) {
     // escrever dados atualizados 
     fwrite(&tam, sizeof(int), 1, arq);
     fwrite(usuarios, sizeof(Usuario), tam, arq);
+    fclose(arq);
 
     // ordenar o arquivo
     ordenar_ranking();
+}
+
+int nome_ja_existe(char nome[MAX_NOME]) { // checa se um dado nome ja existe na base de dados
+    Usuario usuarios[MAX_USERS] = {0};
+    int tam = 0;
+    descarregar_arquivo(&tam, usuarios);
+
+    for (int i = 0; i < tam; i++) {
+        if (strcmp(nome, usuarios[i].nome) == 0) return 1;
+    }
+    return 0;
 }

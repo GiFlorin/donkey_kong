@@ -35,9 +35,15 @@ int main(void)
     ImageResize(&img_porta, TAMANHO_BLOCO, TAMANHO_BLOCO);
     Texture2D textura_porta = LoadTextureFromImage(img_porta);
 
+    InitAudioDevice();
+    Music musica = LoadMusicStream("assets/natal.wav");
+    SetMusicVolume(musica, 0.5f); 
+    PlayMusicStream(musica);
+
     // MAQUINA DE ESTADOS DO JOGO
-    while (!WindowShouldClose())
+    while (!WindowShouldClose() && ambiente.estado_tela != TELA_SAIR)
     {
+        UpdateMusicStream(musica); //musica roda todo frame
         switch (ambiente.estado_tela) {
             case TELA_MENU:    menu(&ambiente); break;
 
@@ -90,6 +96,10 @@ int main(void)
     UnloadTexture(textura_inimigo);
     UnloadTexture(textura_escada);
     UnloadTexture(textura_porta);
+
+    UnloadMusicStream(musica);
+    CloseAudioDevice();
+
     CloseWindow();
     return 0;
 }

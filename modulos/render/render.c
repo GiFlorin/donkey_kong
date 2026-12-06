@@ -125,10 +125,24 @@ void desenhar_menu(Texture2D fundoMenu) {
         WHITE
     );
     DrawText("THE SALVATION \n OF CHRISTMAS", GetScreenWidth()/2 - 180, GetScreenHeight()/5-60, 40 , WHITE);
-    DrawText("MENU", GetScreenWidth()/2 - 90, GetScreenHeight()/5 + 180, 60, WHITE); 
-    DrawText("SPACE PARA COMECAR", GetScreenWidth()/2 - 180, GetScreenHeight()/5 + 350, TAM_FONTE, WHITE); 
-    DrawText("RANKING", GetScreenWidth()/2 - 80, GetScreenHeight()/5 + 410, TAM_FONTE, WHITE); 
-    DrawText("SAIR", GetScreenWidth()/2 - 40, GetScreenHeight()/5 + 470, TAM_FONTE, WHITE); 
+
+    DrawText("O Papai Noel está entalado em uma chaminé", GetScreenWidth()/2 - 250, GetScreenHeight()/3+100, TAM_FONTE-5, BLACK);//negrito
+    DrawText("O Papai Noel está entalado em uma chaminé", GetScreenWidth()/2 - 247, GetScreenHeight()/3+103, TAM_FONTE-5, RED);
+
+    DrawText("Os filhos do Grinch querem deixá-lo lá.", GetScreenWidth()/2 - 230, GetScreenHeight()/3+135, TAM_FONTE-5, BLACK);//negrito
+    DrawText("Os filhos do Grinch querem deixá-lo lá.", GetScreenWidth()/2 - 227, GetScreenHeight()/3+138, TAM_FONTE-5, GREEN);
+
+    DrawText("Suba as escadas, fuja deles e... ", GetScreenWidth()/2-210, GetScreenHeight()/3+175, TAM_FONTE-5, BLACK);//negrito
+    DrawText("Suba as escadas, fuja deles e... ,", GetScreenWidth()/2-207, GetScreenHeight()/3+178, TAM_FONTE-5, YELLOW);
+
+    DrawText("SALVE O NATAL!", GetScreenWidth()/2-125, GetScreenHeight()/3+210, TAM_FONTE-5, BLACK);
+    DrawText("SALVE O NATAL!", GetScreenWidth()/2-122, GetScreenHeight()/3+213, TAM_FONTE-5, RED);
+
+
+    DrawText("MENU", GetScreenWidth()/2 - 100, GetScreenHeight()/3+20, 60, BLACK); 
+    DrawText("SPACE PARA COMECAR", GetScreenWidth()/2 - 180, GetScreenHeight()/5 + 400, TAM_FONTE, BLACK); 
+    DrawText("RANKING", GetScreenWidth()/2 - 80, GetScreenHeight()/5 + 460, TAM_FONTE, BLACK); 
+    DrawText("SAIR", GetScreenWidth()/2 - 40, GetScreenHeight()/5 + 520, TAM_FONTE, BLACK); 
 }
 
 void desenhar_tela_perdeu(Ambiente * ambiente, Texture2D fundo) {
@@ -137,9 +151,9 @@ void desenhar_tela_perdeu(Ambiente * ambiente, Texture2D fundo) {
 
    DrawTextureEx(fundo, (Vector2){0, 0}, 0.0f, (float)GetScreenWidth() / fundo.width, WHITE);
 
-    DrawText("VOCE PERDEU", GetScreenWidth()/4+10, GetScreenHeight()/5 +10 , 60, WHITE); 
+    DrawText("VOCE PERDEU :(", GetScreenWidth()/4, GetScreenHeight()/5 +10 , 60, WHITE); 
     DrawText(texto, GetScreenWidth()/4*2.3, GetScreenHeight()/4*2.85, TAM_FONTE, WHITE); 
-    DrawText("SPACE \npara voltar ao menu", GetScreenWidth()/4*2.3, GetScreenHeight()/4 * 2.1, TAM_FONTE, WHITE); 
+    DrawText("SPACE \npara voltar ao jogo", GetScreenWidth()/4*2.3, GetScreenHeight()/4 * 2.1, TAM_FONTE, WHITE); 
     
 }
 

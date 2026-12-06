@@ -4,7 +4,7 @@
 #include "constantes/constantes.h"
 
 
-void desenhar_mapa(char map[MAPA_LINHAS][MAPA_COLUNAS], Texture2D textura_chao) { // desenhar o mapa com base na matriz do mapa
+void desenhar_mapa(char map[MAPA_LINHAS][MAPA_COLUNAS], Texture2D textura_chao, Texture2D textura_escada, Texture2D textura_porta) { // desenhar o mapa com base na matriz do mapa
     int lin = MAPA_LINHAS;
     int col = MAPA_COLUNAS;
     int w = GetScreenWidth();
@@ -20,10 +20,18 @@ void desenhar_mapa(char map[MAPA_LINHAS][MAPA_COLUNAS], Texture2D textura_chao) 
 
             if (map[l][c] == PLATAFORMAS) // chao
                 DrawTextureEx(textura_chao, (Vector2){x0, y0}, 0.0f, 1.0f, WHITE);
-            else if (map[l][c] == ESCADA || map[l][c] == SUBIDA_ESCADA) // escada
-                DrawRectangle(x0, y0, (x1 - x0), (y1 - y0), SKYBLUE);
+
+            else if (map[l][c] == ESCADA || map[l][c] == SUBIDA_ESCADA){ // escada
+
+                // escada no meio de uma plataforma: desenha o chao por baixo
+                if (map[l][c] == ESCADA && ((c > 0 && map[l][c-1] == PLATAFORMAS) || (c < MAPA_COLUNAS - 1 && map[l][c+1] == PLATAFORMAS))) //evitando ler fora do mapa
+                    DrawTexture(textura_chao, c * TAMANHO_BLOCO, l * TAMANHO_BLOCO, WHITE);
+
+                DrawTexture(textura_escada, c * TAMANHO_BLOCO, l * TAMANHO_BLOCO, WHITE);
+            }
+
             else if(map[l][c] == PORTA) // porta
-                DrawRectangle(x0, y0, (x1 - x0), (y1 - y0), ORANGE);
+                DrawTexture(textura_porta, c * TAMANHO_BLOCO, l * TAMANHO_BLOCO, WHITE);
         }
     }
 }
@@ -84,7 +92,7 @@ void desenhar_hud(int fase_num, float tempo) {
     DrawText(str_tempo, LARGURA_JANELA - (TAM_FONTE * 3), 10, TAM_FONTE, WHITE); 
 }
 
-void desenhar_jogo(Jogo jogo, Texture2D textura_jogador, Texture2D fundoJogo, Texture2D textura_chao, Texture2D textura_inimigo) {
+void desenhar_jogo(Jogo jogo, Texture2D textura_jogador, Texture2D fundoJogo, Texture2D textura_chao, Texture2D textura_inimigo, Texture2D textura_escada, Texture2D textura_porta) {
 
     DrawTexturePro(
     fundoJogo,
@@ -97,7 +105,7 @@ void desenhar_jogo(Jogo jogo, Texture2D textura_jogador, Texture2D fundoJogo, Te
 
     DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(BLACK, 0.7f));
 
-    desenhar_mapa(jogo.mapa, textura_chao);
+    desenhar_mapa(jogo.mapa, textura_chao, textura_escada, textura_porta);
     desenhar_inimigos(jogo.inimigos, jogo.n_inimigos, textura_inimigo);
     desenhar_jogador(jogo.jogador.pos,     textura_jogador,
     jogo.jogador.frame_atual, 
@@ -147,9 +155,9 @@ void desenhar_tela_ganhou(Ambiente * ambiente, Texture2D fundo) {
     
 }
 
-void desenhar_pausa (Ambiente *ambiente, Texture2D textura_jogador, Texture2D fundoJogo, Texture2D textura_chao, Texture2D textura_inimigo){
+void desenhar_pausa (Ambiente *ambiente, Texture2D textura_jogador, Texture2D fundoJogo, Texture2D textura_chao, Texture2D textura_inimigo, Texture2D textura_escada, Texture2D textura_porta){
     //o jogo parado, como fundo
-    desenhar_jogo(ambiente->jogo, textura_jogador, fundoJogo, textura_chao, textura_inimigo);
+    desenhar_jogo(ambiente->jogo, textura_jogador, fundoJogo, textura_chao, textura_inimigo, textura_escada, textura_porta);
 
     //tamanho da caixa
     int largura_caixa = LARGURA_JANELA * 0.6;

@@ -22,13 +22,18 @@ int main(void)
     InitWindow(LARGURA_JANELA, ALTURA_JANELA, "Donkey Kong");
     SetTargetFPS(FPS_ALVO);
 
-     // carregar imagem do jogador
+     // carregar imagens
     Texture2D textura_jogador = LoadTexture("assets/menina.png");
     Texture2D fundoMenu = LoadTexture("assets/menu.png");
     Texture2D fundoVencerPerder = LoadTexture("assets/vencerperder.png");
     Texture2D fundoJogo = LoadTexture("assets/fundodojogo.png");
     Texture2D textura_chao = LoadTexture("assets/chao.png");
     Texture2D textura_inimigo = LoadTexture("assets/inimigo.png");
+    Texture2D textura_escada = LoadTexture("assets/escada.png");
+
+    Image img_porta = LoadImage("assets/porta.png");
+    ImageResize(&img_porta, TAMANHO_BLOCO, TAMANHO_BLOCO);
+    Texture2D textura_porta = LoadTextureFromImage(img_porta);
 
     // MAQUINA DE ESTADOS DO JOGO
     while (!WindowShouldClose())
@@ -59,9 +64,9 @@ int main(void)
 
             case TELA_NIVEIS:  printf("TELA LISTA DE NIVEIS\n"); break;
             
-            case TELA_JOGANDO: desenhar_jogo(ambiente.jogo, textura_jogador, fundoJogo, textura_chao, textura_inimigo); break;
+            case TELA_JOGANDO: desenhar_jogo(ambiente.jogo, textura_jogador, fundoJogo, textura_chao, textura_inimigo, textura_escada,textura_porta); break;
 
-            case TELA_PAUSA:   desenhar_pausa(&ambiente, textura_jogador, fundoJogo, textura_chao, textura_inimigo); break;
+            case TELA_PAUSA:   desenhar_pausa(&ambiente, textura_jogador, fundoJogo, textura_chao, textura_inimigo, textura_escada, textura_porta); break;
 
             case TELA_PERDEU:  desenhar_tela_perdeu(&ambiente, fundoVencerPerder); break;
             
@@ -83,6 +88,8 @@ int main(void)
     UnloadTexture(fundoJogo);
     UnloadTexture(textura_chao);
     UnloadTexture(textura_inimigo);
+    UnloadTexture(textura_escada);
+    UnloadTexture(textura_porta);
     CloseWindow();
     return 0;
 }

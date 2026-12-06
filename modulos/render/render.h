@@ -22,4 +22,6 @@ void desenhar_pausa (Ambiente *ambiente, Texture2D textura_jogador, Texture2D fu
 
 void desenhar_tela_nome(Ambiente * ambiente);
 
+void desenhar_ranking(Ambiente *ambiente);
+
 #endif

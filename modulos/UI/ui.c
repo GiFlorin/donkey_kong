@@ -15,12 +15,7 @@ void menu(Ambiente * ambiente) {
     }
 
     if (IsKeyDown(KEY_SPACE)) {
-        if (strlen(ambiente->user.nome) <= 2) { // se o nome ainda não tiver sido preenchido
-            tela_nome(ambiente); // vai para a tela do nome
-        }
-        else {
             inicializar_jogo(ambiente);
-        }
     }
 }
 
@@ -41,7 +36,15 @@ void tela_ganhou(Ambiente * ambiente) {
     }
 
     if (IsKeyDown(KEY_SPACE)) { // vai para o menu ao apertar espaço
-        menu(ambiente);
+        if ((strlen(ambiente->user.nome) <= 2) && pontuacao_minima(ambiente->user.pontos)) { 
+        // se o nome ainda não tiver sido preenchido e a pontuacao entrar no ranking
+            tela_nome(ambiente); // vai para a tela do nome
+        } else { 
+            if (pontuacao_minima(ambiente->user.pontos)) {
+                adicionar_usuario(ambiente->user);
+            }
+            else menu(ambiente);
+        } 
     }
 }
 
@@ -57,7 +60,7 @@ void tela_nome(Ambiente *ambiente) {
         printf("Perguntando o nome\n");
     }
 
-    Rectangle textBox = { LARGURA_JANELA/2.0f - 100, 180, 225, 50 };
+    Rectangle textBox = { LARGURA_JANELA/3.0f - 100, 350, 500, 60 };
     static int mouse_no_texto = 0;
     static int contador_letras = 0;
     static char nome[MAX_NOME] = {0};
@@ -70,7 +73,8 @@ void tela_nome(Ambiente *ambiente) {
         else { 
             if (nome_ja_existe(nome)) printf("Esse nome ja existe, tente outro!!\n");
             else { 
-                inicializar_jogo(ambiente); 
+                adicionar_usuario(ambiente->user);
+                menu(ambiente); 
                 printf("NOME: %s\n", nome);
             }
         }
@@ -110,3 +114,12 @@ void tela_nome(Ambiente *ambiente) {
     strcpy(ambiente->user.nome, nome);
 }
 
+void tela_ranking(Ambiente *ambiente) {
+    if (ambiente->estado_tela != TELA_RANKING) {
+        ambiente->estado_tela = TELA_RANKING;
+    }
+
+    if (IsKeyDown(KEY_ENTER)) { // vai para o menu ao apertar enter
+        menu(ambiente);
+    }
+}

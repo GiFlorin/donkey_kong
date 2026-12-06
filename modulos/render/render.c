@@ -200,7 +200,7 @@ void desenhar_tela_nome(Ambiente *ambiente) {
     ClearBackground(DARKGREEN);
     char nome[MAX_NOME] = {0};
     strcpy(nome, ambiente->user.nome);
-    Rectangle textBox = { LARGURA_JANELA/2.0f - 100, 180, 225, 50 };
+    Rectangle textBox = { LARGURA_JANELA/3.0f - 100, 350, 500, 60 };
     static int contador_letras = 0;
     static int mouse_no_texto = 0;
     static int contador_frames = 0;
@@ -208,7 +208,7 @@ void desenhar_tela_nome(Ambiente *ambiente) {
     if (CheckCollisionPointRec(GetMousePosition(), textBox)) mouse_no_texto = 1;
     else mouse_no_texto = 0;
 
-    DrawText("Digite o seu nome!", 240, 140, 20, GRAY);
+    DrawText("Digite o seu nome!", 300, 200, TAM_FONTE, RAYWHITE);
 
     DrawRectangleRec(textBox, LIGHTGRAY);
     if (mouse_no_texto) DrawRectangleLines((int)textBox.x, (int)textBox.y, (int)textBox.width, (int)textBox.height, RED);
@@ -216,11 +216,11 @@ void desenhar_tela_nome(Ambiente *ambiente) {
 
     DrawText(nome, (int)textBox.x + 5, (int)textBox.y + 8, 40, MAROON);
 
-    DrawText(TextFormat("Caracteres: %i/%i", contador_letras, MAX_NOME), 315, 250, 20, DARKGRAY);
+    DrawText(TextFormat("Aperte ENTER para continuar!"), 315, 500, 20, DARKGRAY);
 
     if (mouse_no_texto)
     {
-        if (contador_letras < MAX_NOME)
+        if (contador_letras < MAX_NOME-1)
         {
             // Draw blinking underscore char
             if (((contador_frames/20)%2) == 0) DrawText("_", (int)textBox.x + 8 + MeasureText(nome, 40), (int)textBox.y + 12, 40, MAROON);
@@ -230,4 +230,10 @@ void desenhar_tela_nome(Ambiente *ambiente) {
 
     if (mouse_no_texto) contador_frames++;
     else contador_frames = 0;
+}
+
+void desenhar_ranking(Ambiente *ambiente) {
+    ClearBackground(ORANGE);
+    DrawText("RANKING", LARGURA_JANELA/3, 200, 40, RAYWHITE);
+
 }

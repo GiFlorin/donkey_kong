@@ -126,7 +126,7 @@ void desenhar_texto_centralizado(const char *texto, int y, int tamanho, Color co
 
 void desenhar_menu(Ambiente *ambiente, Texture2D fundoMenu) {
     
-    char opcoes[4][20] = {"COMECAR", "RANKING", "NIVEIS", "SAIR"};
+    char opcoes[3][20] = {"COMECAR", "RANKING", "SAIR"};
     int opc_atual = ambiente->opc_selecionada % 4;
 
     DrawTexturePro(
@@ -152,7 +152,7 @@ void desenhar_menu(Ambiente *ambiente, Texture2D fundoMenu) {
     desenhar_texto_centralizado("SALVE O NATAL!",                           y + passo * 3, tam_subtitulo, RED,    1);
 
     // OPCOES DO MENU
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 3; i++) {
         Color cor = BLACK;
         if (opc_atual == i) cor = RAYWHITE;
         DrawText(opcoes[i], GetScreenWidth()/2 - 100, GetScreenHeight()/5 + 400 + 50 * i, TAM_FONTE, cor); 

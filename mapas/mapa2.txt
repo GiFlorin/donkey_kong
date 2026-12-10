@@ -1,0 +1,30 @@
+            F D               
+           ZZZHZZZ            
+              H               
+    D         S        D      
+    HZZZZZZZZZZZZZZZZZZH      
+    H                  H      
+    H                  H      
+    S       D   E      S   D  
+    ZZZZZZZZHZZZZZZZZZZZZZZH  
+            H              H  
+            H              H  
+  D         S     E        S  
+  HZZZZZZZZZZZZZZZZZZZZZZZZZ  
+  H                           
+  H                           
+  S               D        D  
+  ZZZZZZZZZZZZZZZZHZZZZZZZZH  
+                  H        H  
+                  H        H  
+    D   P         S        S  
+    HZZZZZZZZZZZZZZZZZZZZZZZ  
+    H                         
+    H                         
+    S                      D  
+ZZZZZZZZZZZZZZZZZZZZZZZZZZZHZZ
+                           H  
+                           H  
+             E             S  
+ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ

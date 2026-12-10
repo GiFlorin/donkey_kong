@@ -1,30 +1,29 @@
-            F D               
-           ZZZHZZZ            
-              H               
-    D         S        D      
-    HZZZZZZZZZZZZZZZZZZH      
-    H                  H      
-    H                  H      
-    S       D   E      S   D  
-    ZZZZZZZZHZZZZZZZZZZZZZZH  
-            H              H  
-            H              H  
-  D         S     E        S  
-  HZZZZZZZZZZZZZZZZZZZZZZZZZ  
-  H                           
-  H                           
-  S               D        D  
-  ZZZZZZZZZZZZZZZZHZZZZZZZZH  
-                  H        H  
-                  H        H  
-    D   P         S        S  
-    HZZZZZZZZZZZZZZZZZZZZZZZ  
-    H                         
-    H                         
-    S                      D  
+            F   D             
+          ZZZZZZHZZZ          
+                H             
+   D            S       D     
+   HZZZZZZZZZZZZZZZZZZZZH     
+   H                    H     
+   H                    H     
+   S     E      D       S     
+   ZZZZZZZZZZZZZHZZZZZZZZZ    
+                H             
+                H             
+      D         S      E   D  
+      HZZZZZZZZZZZZZZZZZZZZH  
+      H                    H  
+      H                    H  
+      S    E      D        S  
+  ZZZZZZZZZZZZZZZZHZZZZZZZZZ  
+                  H           
+                  H           
+   D              S        D  
+   HZZZZZZZZZZZZZZZZZZZZZZZH  
+   H                       H  
+   H                       H  
+   S   P        E          S  
 ZZZZZZZZZZZZZZZZZZZZZZZZZZZHZZ
                            H  
                            H  
-             E             S  
-ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+         E                 S  
 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ

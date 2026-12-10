@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "jogo.h"
 #include "tipos/tipos.h"
 #include "jogador/jogador.h"
@@ -14,6 +15,8 @@ void inicializar_jogo(Ambiente * ambiente) {
         printf("Entrando no jogo\n");
         // Carregar nivel
         ambiente->jogo.tempo = 0;
+        ambiente->jogo.fase_num = 1;
+        strcpy(ambiente->jogo.caminho_fase, "mapas/mapa1.txt");
         carregar_nivel(&ambiente->jogo);
     }
 }
@@ -41,6 +44,13 @@ void atualizar_jogo(Ambiente * ambiente) {
 
     //se o jogador tocou na porta (devolve 1), ele ganhou
     if (jogador_tocou_na_porta(jogo->jogador.pos, jogo->mapa)){
+        if (jogo->fase_num == 1) {
+            jogo->fase_num = 2;
+            strcpy(jogo->caminho_fase, "mapas/mapa2.txt");
+            carregar_nivel(jogo);
+            return;
+        }
+
         ambiente->user.tempo = ambiente->jogo.tempo;
         ambiente->user.pontos = (int)ambiente->user.tempo;
         ambiente->estado_tela = TELA_GANHOU;

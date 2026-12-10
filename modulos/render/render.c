@@ -164,7 +164,7 @@ void desenhar_tela_ganhou(Ambiente * ambiente, Texture2D fundo) {
 
     DrawTextureEx(fundo, (Vector2){0, 0}, 0.0f, (float)GetScreenWidth() / fundo.width, WHITE);
 
-    DrawText("VOCE GANHOU", GetScreenWidth()/4+10, GetScreenHeight()/5+10, 60, WHITE); 
+    DrawText("VOCE GANHOU!!!", GetScreenWidth()/4, GetScreenHeight()/5+10, 60, WHITE); 
     DrawText(texto, GetScreenWidth()/4*2.3, GetScreenHeight()/4*2.85, TAM_FONTE, WHITE); 
     DrawText("SPACE \npara voltar ao menu", GetScreenWidth()/4*2.3, GetScreenHeight()/4 * 2.1, TAM_FONTE, WHITE); 
     

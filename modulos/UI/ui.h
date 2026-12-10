@@ -13,4 +13,6 @@ void pausa(Ambiente *ambiente);
 
 void tela_nome(Ambiente *ambiente);
 
+void tela_ranking(Ambiente *ambiente);
+
 #endif 

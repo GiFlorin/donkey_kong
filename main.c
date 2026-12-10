@@ -8,6 +8,7 @@
 #include "tipos/tipos.h"
 #include "jogo/jogo.h"
 #include "ui/ui.h"
+#include "ranking/ranking.h"
 #include <string.h>
 #include <stdio.h>
 
@@ -21,6 +22,7 @@ int main(void)
     // inicializar tela
     InitWindow(LARGURA_JANELA, ALTURA_JANELA, "Donkey Kong");
     SetTargetFPS(FPS_ALVO);
+    inicializar_ranking();
 
      // carregar imagens
     Texture2D textura_jogador = LoadTexture("assets/menina.png");
@@ -59,6 +61,8 @@ int main(void)
 
             case TELA_NOME:    tela_nome(&ambiente); break;
 
+            case TELA_RANKING: tela_ranking(&ambiente); break;
+
             case TELA_SAIR:    printf("TELA SAINDO...\n"); break;
 
             default:           printf("ERRO: Estado de tela inválido\n"); break;
@@ -66,7 +70,7 @@ int main(void)
         // DESENHAR
         BeginDrawing();
         switch (ambiente.estado_tela) {
-            case TELA_MENU:    desenhar_menu(fundoMenu); break;
+            case TELA_MENU:    desenhar_menu(&ambiente, fundoMenu); break;
 
             case TELA_NIVEIS:  printf("TELA LISTA DE NIVEIS\n"); break;
             
@@ -79,6 +83,8 @@ int main(void)
             case TELA_GANHOU:  desenhar_tela_ganhou(&ambiente, fundoVencerPerder); break;
 
             case TELA_NOME:    desenhar_tela_nome(&ambiente); break;
+
+            case TELA_RANKING: desenhar_ranking(&ambiente); break;
 
             case TELA_SAIR:    printf("TELA SAINDO...\n"); break;
 

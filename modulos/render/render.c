@@ -2,6 +2,7 @@
 #include <raylib.h>
 #include "tipos/tipos.h"
 #include "constantes/constantes.h"
+#include "ranking/ranking.h"
 #include <string.h>
 
 
@@ -115,7 +116,10 @@ void desenhar_jogo(Jogo jogo, Texture2D textura_jogador, Texture2D fundoJogo, Te
     desenhar_hud(jogo.fase_num, jogo.tempo);
 }
 
-void desenhar_menu(Texture2D fundoMenu) {
+void desenhar_menu(Ambiente *ambiente, Texture2D fundoMenu) {
+    
+    char opcoes[4][20] = {"COMECAR", "RANKING", "NIVEIS", "SAIR"};
+    int opc_atual = ambiente->opc_selecionada % 4;
 
     DrawTexturePro(
         fundoMenu,
@@ -138,12 +142,14 @@ void desenhar_menu(Texture2D fundoMenu) {
 
     DrawText("SALVE O NATAL!", GetScreenWidth()/2-125, GetScreenHeight()/3+210, TAM_FONTE-5, BLACK);
     DrawText("SALVE O NATAL!", GetScreenWidth()/2-122, GetScreenHeight()/3+213, TAM_FONTE-5, RED);
+    // DrawText("MENU", GetScreenWidth()/2 - 100, GetScreenHeight()/3+20, 60, BLACK); 
 
-
-    DrawText("MENU", GetScreenWidth()/2 - 100, GetScreenHeight()/3+20, 60, BLACK); 
-    DrawText("SPACE PARA COMECAR", GetScreenWidth()/2 - 180, GetScreenHeight()/5 + 400, TAM_FONTE, BLACK); 
-    DrawText("RANKING", GetScreenWidth()/2 - 80, GetScreenHeight()/5 + 460, TAM_FONTE, BLACK); 
-    DrawText("SAIR", GetScreenWidth()/2 - 40, GetScreenHeight()/5 + 520, TAM_FONTE, BLACK); 
+    // OPCOES DO MENU
+    for (int i = 0; i < 4; i++) {
+        Color cor = BLACK;
+        if (opc_atual == i) cor = RAYWHITE;
+        DrawText(opcoes[i], GetScreenWidth()/2 - 100, GetScreenHeight()/5 + 400 + 50 * i, TAM_FONTE, cor); 
+    }
 }
 
 void desenhar_tela_perdeu(Ambiente * ambiente, Texture2D fundo) {
@@ -200,7 +206,7 @@ void desenhar_tela_nome(Ambiente *ambiente) {
     ClearBackground(DARKGREEN);
     char nome[MAX_NOME] = {0};
     strcpy(nome, ambiente->user.nome);
-    Rectangle textBox = { LARGURA_JANELA/2.0f - 100, 180, 225, 50 };
+    Rectangle textBox = { LARGURA_JANELA/3.0f - 100, 350, 500, 60 };
     static int contador_letras = 0;
     static int mouse_no_texto = 0;
     static int contador_frames = 0;
@@ -208,7 +214,7 @@ void desenhar_tela_nome(Ambiente *ambiente) {
     if (CheckCollisionPointRec(GetMousePosition(), textBox)) mouse_no_texto = 1;
     else mouse_no_texto = 0;
 
-    DrawText("Digite o seu nome!", 240, 140, 20, GRAY);
+    DrawText("Digite o seu nome!", 300, 200, TAM_FONTE, RAYWHITE);
 
     DrawRectangleRec(textBox, LIGHTGRAY);
     if (mouse_no_texto) DrawRectangleLines((int)textBox.x, (int)textBox.y, (int)textBox.width, (int)textBox.height, RED);
@@ -216,11 +222,11 @@ void desenhar_tela_nome(Ambiente *ambiente) {
 
     DrawText(nome, (int)textBox.x + 5, (int)textBox.y + 8, 40, MAROON);
 
-    DrawText(TextFormat("Caracteres: %i/%i", contador_letras, MAX_NOME), 315, 250, 20, DARKGRAY);
+    DrawText(TextFormat("Aperte ENTER para continuar!"), 315, 500, 20, DARKGRAY);
 
     if (mouse_no_texto)
     {
-        if (contador_letras < MAX_NOME)
+        if (contador_letras < MAX_NOME-1)
         {
             // Draw blinking underscore char
             if (((contador_frames/20)%2) == 0) DrawText("_", (int)textBox.x + 8 + MeasureText(nome, 40), (int)textBox.y + 12, 40, MAROON);
@@ -230,4 +236,37 @@ void desenhar_tela_nome(Ambiente *ambiente) {
 
     if (mouse_no_texto) contador_frames++;
     else contador_frames = 0;
+}
+
+void desenhar_ranking(Ambiente *ambiente) {
+    int tam = 0;
+    Usuario usuarios[MAX_PLACAR] = {0};
+    descarregar_arquivo(&tam, usuarios);
+    ClearBackground(ORANGE);
+
+    DrawText("RANKING", LARGURA_JANELA/4, 50, 40, RAYWHITE); // titulo
+
+    Rectangle caixa = { LARGURA_JANELA/7, 150, LARGURA_JANELA/4 * 3, ALTURA_JANELA/3 *2};
+    DrawRectangleRec(caixa, LIGHTGRAY);
+    DrawRectangleLines((int)caixa.x, (int)caixa.y, (int)caixa.width, (int)caixa.height, RED);
+
+    for(int i = 0; i < tam; i++) {
+        int y = (caixa.y + 20) + 60 * i;
+
+        char pos[5] = {0};
+        char pontos[10] = {0};
+        Color cor = MAROON;
+
+        if (strcmp(ambiente->user.nome, usuarios[i].nome) == 0) {
+            cor = BLUE;
+        }
+
+        snprintf(pos, sizeof(pos), "%d", i+1);
+        snprintf(pontos, sizeof(pontos), "%d", usuarios[i].pontos);
+        // printf("String: %s\n", texto);
+
+        DrawText(pos, caixa.x + 20, y, 40, cor); // posicao
+        DrawText(usuarios[i].nome, caixa.x + (caixa.width/2) - 70, y, 40, cor); // nome
+        DrawText(pontos, caixa.x + caixa.width - 60, y, 40, cor); // pontuacao
+    }
 }

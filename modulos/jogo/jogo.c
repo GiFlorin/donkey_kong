@@ -13,6 +13,7 @@ void inicializar_jogo(Ambiente * ambiente) {
         ambiente->estado_tela = TELA_JOGANDO;
         printf("Entrando no jogo\n");
         // Carregar nivel
+        ambiente->jogo.tempo = 0;
         carregar_nivel(&ambiente->jogo);
     }
 }
@@ -40,6 +41,8 @@ void atualizar_jogo(Ambiente * ambiente) {
 
     //se o jogador tocou na porta (devolve 1), ele ganhou
     if (jogador_tocou_na_porta(jogo->jogador.pos, jogo->mapa)){
+        ambiente->user.tempo = ambiente->jogo.tempo;
+        ambiente->user.pontos = (int)ambiente->user.tempo;
         ambiente->estado_tela = TELA_GANHOU;
         return; // para tudo se o jogo ganhar, nao move mais ninguem
     }

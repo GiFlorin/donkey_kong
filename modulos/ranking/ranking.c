@@ -9,11 +9,10 @@
 - escrever novas informacoes no arquivo
 - receber nome do jogador*/
 
-
 int descarregar_arquivo(int *tam, Usuario output[MAX_USERS]) { // 1 = sucesso; 0 = erro
     FILE *arq;
 
-    arq = fopen("ranking.bin", "r+b");
+    arq = fopen("ranking.bin", "a+b");
     if (arq == 0) {
         printf("ERRO: Arquivo nao encontrado.\n");
         return 0;
@@ -48,7 +47,7 @@ void ordenar_ranking() {
 
         /* Mover elementos de usuarios[0..i-1], que são
            maiores que a, para uma posição à frente da posição atual */
-        while (j >= 0 && usuarios[j].pontos < a.pontos) {
+        while (j >= 0 && usuarios[j].pontos > a.pontos) {
             usuarios[j + 1] = usuarios[j];
             j = j - 1;
         }
@@ -72,8 +71,12 @@ int adicionar_usuario(Usuario novo) {
     descarregar_arquivo(&tam, usuarios);
 
     // adicionar o usuario
-    usuarios[tam + 1] = novo;
-    tam++;
+    if (tam < MAX_PLACAR) {
+        usuarios[tam] = novo;
+        tam++;
+    } else {
+        usuarios[tam - 1] = novo;
+    }
 
     // escrever dados atualizados 
     fwrite(&tam, sizeof(int), 1, arq);
@@ -93,4 +96,40 @@ int nome_ja_existe(char nome[MAX_NOME]) { // checa se um dado nome ja existe na 
         if (strcmp(nome, usuarios[i].nome) == 0) return 1;
     }
     return 0;
+}
+
+int pontuacao_minima(int pontuacao) { // checa se uma dada pontuação entra no ranking ou não
+    Usuario usuarios[MAX_USERS] = {0};
+    int tam = 0;
+    descarregar_arquivo(&tam, usuarios);
+
+    if (pontuacao > usuarios[tam-1].pontos) {
+        printf("Sua pontuacao entrou no ranking!!\n");
+        return 1;
+    } else if (tam == 0) {
+        return 1;
+    }
+    printf("Sua pontuacao nao entrou no ranking...\n");
+    return 0;
+}
+
+void inicializar_ranking() {
+    FILE *arq;
+    int tam = 0;
+
+    arq = fopen("ranking.bin", "a+b");
+    if (arq == 0) {
+        printf("ERRO: Arquivo nao encontrado.\n");
+        return;
+    }
+
+    size_t lidos = fread(&tam, sizeof(int), 1, arq); // le quantos usuarios estao cadastrados
+
+    if (lidos != 1 || tam <= 0 || tam > MAX_USERS) { // checa se o arquivo tem o tamanho certo
+        printf("IMPORTANTE: ranking vazio.\n");
+        fwrite(0, sizeof(int), 1, arq);
+        fclose(arq);
+        return;
+    }
+    ordenar_ranking();
 }

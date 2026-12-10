@@ -36,6 +36,10 @@ void ordenar_ranking() {
     FILE *arq;
     int tam = 0;
     arq = fopen("ranking.bin", "r+b");
+    if (arq == NULL) {
+        printf("ERRO: Arquivo nao encontrado para ordenar.\n");
+        return;
+    }
 
     Usuario usuarios[MAX_USERS] = {0};
     descarregar_arquivo(&tam, usuarios);
@@ -63,9 +67,6 @@ void ordenar_ranking() {
 }
 
 int adicionar_usuario(Usuario novo) {
-    FILE *arq;
-    arq = fopen("ranking.bin", "r+b");
-
     Usuario usuarios[MAX_USERS] = {0};
     int tam = 0;
     descarregar_arquivo(&tam, usuarios);
@@ -78,6 +79,13 @@ int adicionar_usuario(Usuario novo) {
         usuarios[tam - 1] = novo;
     }
 
+    FILE *arq;
+    arq = fopen("ranking.bin", "r+b");
+    if (arq == NULL) {
+        printf("ERRO: Arquivo nao encontrado para escrita.\n");
+        return 0;
+    }
+    rewind(arq);
     // escrever dados atualizados 
     fwrite(&tam, sizeof(int), 1, arq);
     fwrite(usuarios, sizeof(Usuario), tam, arq);
@@ -85,6 +93,7 @@ int adicionar_usuario(Usuario novo) {
 
     // ordenar o arquivo
     ordenar_ranking();
+    return 1;
 }
 
 int nome_ja_existe(char nome[MAX_NOME]) { // checa se um dado nome ja existe na base de dados
@@ -103,6 +112,10 @@ int pontuacao_minima(int pontuacao) { // checa se uma dada pontuação entra no 
     int tam = 0;
     descarregar_arquivo(&tam, usuarios);
 
+    if (tam == 0 || tam < MAX_PLACAR) {
+        return 1;
+    }
+    
     if (pontuacao > usuarios[tam-1].pontos) {
         printf("Sua pontuacao entrou no ranking!!\n");
         return 1;

@@ -49,7 +49,7 @@ int jogador_esta_no_chao(Vector2 pos_jogador, char mapa[MAPA_LINHAS][MAPA_COLUNA
 void jogador_pula(Jogo * jogo) {
     // se o jogador estiver no chao ou na saida da escada
     if (jogador_esta_no_chao((jogo->jogador).pos, jogo->mapa)) {
-        (jogo->jogador).vel_y = -PULO_JOGADOR;
+        (jogo->jogador).vel_y = -PULO_JOGADOR; //negativo porque no raylib o eixo Y aponta para baixo
     }
 }
 
@@ -145,8 +145,7 @@ Rectangle jogador = { pos.x, pos.y, TAMANHO_PERSONAGEM, TAMANHO_PERSONAGEM }; //
 return 0; // devolve 0 se nao encostar na porta
 }
 
-//Responde: O meio do jogador esta em cima de uma escada?
-//Se sim: encaixa o jogador na escada e devolve 1
+//Encaixa o jogador na escada e devolve 1
 int jogador_alinhar_na_escada (Vector2 *pos, char mapa[MAPA_LINHAS][MAPA_COLUNAS]){
 
     //meio do jogador em pixel
@@ -163,7 +162,7 @@ int jogador_alinhar_na_escada (Vector2 *pos, char mapa[MAPA_LINHAS][MAPA_COLUNAS
     //estar na escada, linha de cima ou a de baixo
     int i;
     for (i = 0; i <= 1; i++){
-        int l = linhas [i]; //se estamos olhando a linha de cima ou de baixo
+        int l = linhas [i]; 
 
         if (mapa[l][coluna] == ESCADA || mapa[l][coluna] == DESCIDA_ESCADA || mapa[l][coluna] == SUBIDA_ESCADA){
 
@@ -172,5 +171,5 @@ int jogador_alinhar_na_escada (Vector2 *pos, char mapa[MAPA_LINHAS][MAPA_COLUNAS
         }
     }
     
-    return 0;// o meio do jogar nao esta na escada
+    return 0;
 }

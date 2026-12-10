@@ -6,7 +6,7 @@ const DefinicaoAnimacao DEFINICOES_ANIMACAO[QTD_ANIMACOES] = {
 
     [ANIM_PARADA] = {0, 1, 0.0f},
 
-    [ANIM_ANDANDO] = {0, 2, 0.25f}, //Comeca no quadro 0, usa 3 quadros, troca de quadro a cada 0,12 segundos
+    [ANIM_ANDANDO] = {0, 2, 0.25f}, //Comeca no quadro 0, usa 2 quadros, troca de quadro a cada 0,12 segundos
 
     [ANIM_PULANDO] = {2, 1, 0.0f},
 

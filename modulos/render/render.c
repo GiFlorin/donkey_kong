@@ -105,7 +105,7 @@ void desenhar_jogo(Jogo jogo, Texture2D textura_jogador, Texture2D fundoJogo, Te
     WHITE
     );
 
-    DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(BLACK, 0.7f));
+    DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(BLACK, 0.7f)); // camada escurinha
 
     desenhar_mapa(jogo.mapa, textura_chao, textura_escada, textura_porta);
     desenhar_inimigos(jogo.inimigos, jogo.n_inimigos, textura_inimigo);
@@ -114,6 +114,14 @@ void desenhar_jogo(Jogo jogo, Texture2D textura_jogador, Texture2D fundoJogo, Te
     jogo.jogador.direcao
 );
     desenhar_hud(jogo.fase_num, jogo.tempo);
+}
+
+void desenhar_texto_centralizado(const char *texto, int y, int tamanho, Color cor, int com_sombra) {
+    int x = (GetScreenWidth() - MeasureText(texto, tamanho)) / 2;
+    if (com_sombra) {
+        DrawText(texto, x - 3, y - 3, tamanho, BLACK);
+    }
+    DrawText(texto, x, y, tamanho, cor);
 }
 
 void desenhar_menu(Ambiente *ambiente, Texture2D fundoMenu) {
@@ -129,20 +137,19 @@ void desenhar_menu(Ambiente *ambiente, Texture2D fundoMenu) {
         0.0f,
         WHITE
     );
-    DrawText("THE SALVATION \n OF CHRISTMAS", GetScreenWidth()/2 - 180, GetScreenHeight()/5-60, 40 , WHITE);
 
-    DrawText("O Papai Noel está entalado em uma chaminé", GetScreenWidth()/2 - 250, GetScreenHeight()/3+100, TAM_FONTE-5, BLACK);//negrito
-    DrawText("O Papai Noel está entalado em uma chaminé", GetScreenWidth()/2 - 247, GetScreenHeight()/3+103, TAM_FONTE-5, RED);
+    int tam_subtitulo = TAM_FONTE - 5;
+    int y = GetScreenHeight() / 3 + 100; // ponto inicial vertical
+    int passo = 35;                      // espaçamento uniforme entre linhas
 
-    DrawText("Os filhos do Grinch querem deixá-lo lá.", GetScreenWidth()/2 - 230, GetScreenHeight()/3+135, TAM_FONTE-5, BLACK);//negrito
-    DrawText("Os filhos do Grinch querem deixá-lo lá.", GetScreenWidth()/2 - 227, GetScreenHeight()/3+138, TAM_FONTE-5, GREEN);
+    desenhar_texto_centralizado("THE SALVATION", GetScreenHeight() / 5 - 60, 40, WHITE, 0);
+    desenhar_texto_centralizado("OF CHRISTMAS",  GetScreenHeight() / 5 - 15, 40, WHITE, 0);
 
-    DrawText("Suba as escadas, fuja deles e... ", GetScreenWidth()/2-210, GetScreenHeight()/3+175, TAM_FONTE-5, BLACK);//negrito
-    DrawText("Suba as escadas, fuja deles e... ,", GetScreenWidth()/2-207, GetScreenHeight()/3+178, TAM_FONTE-5, YELLOW);
-
-    DrawText("SALVE O NATAL!", GetScreenWidth()/2-125, GetScreenHeight()/3+210, TAM_FONTE-5, BLACK);
-    DrawText("SALVE O NATAL!", GetScreenWidth()/2-122, GetScreenHeight()/3+213, TAM_FONTE-5, RED);
-    // DrawText("MENU", GetScreenWidth()/2 - 100, GetScreenHeight()/3+20, 60, BLACK); 
+    // Escrita com negrito
+    desenhar_texto_centralizado("O Papai Noel está entalado em uma chaminé", y,             tam_subtitulo, RED,    1);
+    desenhar_texto_centralizado("Os filhos do Grinch querem deixá-lo lá.",  y + passo,     tam_subtitulo, GREEN,  1);
+    desenhar_texto_centralizado("Suba as escadas, fuja deles e...",         y + passo * 2, tam_subtitulo, YELLOW, 1);
+    desenhar_texto_centralizado("SALVE O NATAL!",                           y + passo * 3, tam_subtitulo, RED,    1);
 
     // OPCOES DO MENU
     for (int i = 0; i < 4; i++) {
@@ -192,13 +199,16 @@ void desenhar_pausa (Ambiente *ambiente, Texture2D textura_jogador, Texture2D fu
 
     char titulo[] = "PAUSADO";
     char dica[]   = "Aperte P para continuar";
+    char dica_espaco[] = "SPACE para voltar ao menu";
 
     int x_titulo = x_caixa + (largura_caixa - MeasureText(titulo, TAM_FONTE*2)) / 2;
     int x_dica   = x_caixa + (largura_caixa - MeasureText(dica, TAM_FONTE)) / 2;
+    int x_dica_espaco = x_caixa + (largura_caixa - MeasureText(dica_espaco, TAM_FONTE))   / 2;
 
 
     DrawText(titulo, x_titulo, y_caixa + altura_caixa / 4,     TAM_FONTE*2, BLACK);
     DrawText(dica,   x_dica,   y_caixa + altura_caixa * 2 / 3, TAM_FONTE,   BLACK);
+    DrawText(dica_espaco, x_dica_espaco, y_caixa + altura_caixa * 0.80f, TAM_FONTE,   BLACK);
 
 }
 

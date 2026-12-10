@@ -24,4 +24,6 @@ void desenhar_tela_nome(Ambiente * ambiente);
 
 void desenhar_ranking(Ambiente *ambiente);
 
+void desenhar_texto_centralizado(const char *texto, int y, int tamanho, Color cor, int com_sombra);
+
 #endif

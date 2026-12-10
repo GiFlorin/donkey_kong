@@ -70,6 +70,10 @@ void pausa(Ambiente *ambiente) {
     if (IsKeyPressed(KEY_P)) {
         ambiente->estado_tela = TELA_JOGANDO;
     }
+
+    if (IsKeyPressed(KEY_SPACE)) { // vai para o menu ao apertar espaço
+    menu(ambiente);
+    }
 }
 
 void tela_nome(Ambiente *ambiente) {

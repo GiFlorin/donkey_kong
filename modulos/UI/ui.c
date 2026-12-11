@@ -23,17 +23,16 @@ void menu(Ambiente * ambiente) {
     }
     else {
         if (tecla == 'w') {
-            ambiente->opc_selecionada += 3;
+            ambiente->opc_selecionada += 2;
         } else {
             if (tecla == 's')
                 ambiente->opc_selecionada++;
         }
         if (IsKeyPressed(KEY_ENTER)) {
-            switch(ambiente->opc_selecionada % 4) {
+            switch(ambiente->opc_selecionada % 3) {
                 case COMECAR: inicializar_jogo(ambiente); break;
                 case RANKING: tela_ranking(ambiente); break;
-                case NIVEIS: break;
-                case SAIR: ambiente->estado_tela = TELA_SAIR;
+                case SAIR: ambiente->estado_tela = TELA_SAIR; break;
                 default: printf("ERRO: opcao menu invalida");
             }
         }

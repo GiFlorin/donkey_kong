@@ -127,7 +127,7 @@ void desenhar_texto_centralizado(const char *texto, int y, int tamanho, Color co
 void desenhar_menu(Ambiente *ambiente, Texture2D fundoMenu) {
     
     char opcoes[3][20] = {"COMECAR", "RANKING", "SAIR"};
-    int opc_atual = ambiente->opc_selecionada % 4;
+    int opc_atual = ambiente->opc_selecionada % 3;
 
     DrawTexturePro(
         fundoMenu,

@@ -232,7 +232,7 @@ void desenhar_tela_nome(Ambiente *ambiente) {
 
     DrawText(nome, (int)textBox.x + 5, (int)textBox.y + 8, 40, MAROON);
 
-    DrawText(TextFormat("Aperte ENTER para continuar!"), 315, 500, 20, DARKGRAY);
+    DrawText(TextFormat("Aperte ENTER para continuar!"), 315, 500, 20, RAYWHITE);
 
     if (mouse_no_texto)
     {
@@ -278,5 +278,6 @@ void desenhar_ranking(Ambiente *ambiente) {
         DrawText(pos, caixa.x + 20, y, 40, cor); // posicao
         DrawText(usuarios[i].nome, caixa.x + (caixa.width/2) - 70, y, 40, cor); // nome
         DrawText(pontos, caixa.x + caixa.width - 60, y, 40, cor); // pontuacao
+        DrawText("Aperte ENTER para continuar", LARGURA_JANELA/2-60, ALTURA_JANELA-20, 40, RAYWHITE);
     }
 }

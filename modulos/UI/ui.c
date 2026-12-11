@@ -12,7 +12,6 @@ void menu(Ambiente * ambiente) {
     typedef enum {
         COMECAR,
         RANKING,
-        NIVEIS,
         SAIR
     } OPCAO_MENU;
     char tecla = (char)GetCharPressed();

@@ -4,4 +4,4 @@ config.mk
 # Arquivos gerados pela compilação
 *.o
 *.d
-main.exe
+# main.exe
